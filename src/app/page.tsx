@@ -388,14 +388,14 @@ export default function HomePage() {
         <div className="container-site">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#DCE3EB] bg-white">
+              <div className="overflow-hidden rounded-2xl border border-[#DCE3EB] bg-white shadow-xs">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
-                    src="/images/about-workspace.jpg"
-                    alt="Bright minimal home-office desk with closed laptop, navy notebook, and soft morning daylight"
+                    src="/images/faizan-about-portrait.jpg"
+                    alt="Side-angle portrait of Faizan Khokhar looking toward the About section"
                     fill
                     sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
               </div>
