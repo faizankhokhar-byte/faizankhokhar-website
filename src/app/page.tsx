@@ -388,13 +388,13 @@ export default function HomePage() {
         <div className="container-site">
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="order-2 flex items-end justify-center lg:order-1 lg:col-span-5 lg:justify-start">
-              <div className="w-full max-w-[330px] sm:max-w-[360px] lg:max-w-[390px]">
+              <div className="w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[440px]">
                 <Image
                   src="/images/faizan-about-cutout.png"
                   alt="Side-angle portrait of Faizan Khokhar looking toward the About section"
-                  width={564}
-                  height={842}
-                  sizes="(max-width: 640px) 330px, (max-width: 1024px) 360px, 390px"
+                  width={529}
+                  height={484}
+                  sizes="(max-width: 640px) 360px, (max-width: 1024px) 400px, 440px"
                   className="block h-auto w-full select-none"
                 />
               </div>
