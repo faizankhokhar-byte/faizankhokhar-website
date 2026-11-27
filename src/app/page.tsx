@@ -384,24 +384,23 @@ export default function HomePage() {
       </section>
 
       {/* About Preview */}
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
+      <section className="overflow-hidden border-b border-[#DCE3EB] bg-[#F5F7FA] pt-16 pb-0 md:pt-24">
         <div className="container-site">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#DCE3EB] bg-white shadow-xs">
-                <div className="relative aspect-[4/3] w-full">
-                  <Image
-                    src="/images/faizan-about-portrait.jpg"
-                    alt="Side-angle portrait of Faizan Khokhar looking toward the About section"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover object-top"
-                  />
-                </div>
+          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="order-2 flex items-end justify-center lg:order-1 lg:col-span-5 lg:justify-start">
+              <div className="w-full max-w-[330px] sm:max-w-[360px] lg:max-w-[390px]">
+                <Image
+                  src="/images/faizan-about-cutout.png"
+                  alt="Side-angle portrait of Faizan Khokhar looking toward the About section"
+                  width={564}
+                  height={842}
+                  sizes="(max-width: 640px) 330px, (max-width: 1024px) 360px, 390px"
+                  className="block h-auto w-full select-none"
+                />
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="order-1 pb-4 lg:order-2 lg:col-span-7 lg:pb-24">
               <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
                 About Faizan
               </p>

@@ -151,20 +151,21 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Executive Portrait Card */}
+            {/* Executive Portrait + Profile Details */}
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#DCE3EB] bg-[#F5F7FA] shadow-xs">
-                <div className="relative aspect-[4/3] w-full">
+              <div className="mx-auto max-w-[420px] lg:ml-auto">
+                <div className="flex justify-center px-4">
                   <Image
-                    src="/images/faizan-about-page-portrait.jpg"
+                    src="/images/faizan-about-page-cutout.png"
                     alt="Portrait of Faizan Khokhar smiling with arms folded"
-                    fill
+                    width={592}
+                    height={860}
                     priority
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover object-top"
+                    sizes="(max-width: 1024px) 340px, 380px"
+                    className="block h-auto w-full max-w-[340px] select-none sm:max-w-[360px]"
                   />
                 </div>
-                <div className="space-y-4 border-t border-[#DCE3EB] bg-white p-6">
+                <div className="space-y-4 rounded-2xl border border-[#DCE3EB] bg-white p-6 shadow-xs">
                   <div>
                     <p className="font-heading text-lg font-bold text-[#101828]">
                       {siteConfig.name}
