@@ -139,8 +139,8 @@ export default function HomePage() {
                 <Image
                   src="/images/faizan-hero-cutout.png"
                   alt="Portrait of Faizan Khokhar, Digital Growth and Automation Specialist"
-                  width={637}
-                  height={1121}
+                  width={636}
+                  height={1115}
                   priority
                   sizes="(max-width: 640px) 330px, (max-width: 1024px) 360px, 390px"
                   className="block h-auto w-full select-none"

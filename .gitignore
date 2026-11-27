@@ -3,8 +3,9 @@ node_modules/
 .pnp
 .pnp.js
 
-# Next.js
+# Next.js & Vercel
 .next/
+.vercel/
 out/
 build/
 
@@ -25,3 +26,6 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+.env*
