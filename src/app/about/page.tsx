@@ -151,17 +151,17 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Optional Portrait / Workspace Slot */}
+            {/* Executive Portrait Card */}
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#DCE3EB] bg-[#F5F7FA]">
+              <div className="overflow-hidden rounded-2xl border border-[#DCE3EB] bg-[#F5F7FA] shadow-xs">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
-                    src="/images/about-workspace.jpg"
-                    alt="Clean sunlit architectural workspace representing independent digital consulting"
+                    src="/images/faizan-about-page-portrait.jpg"
+                    alt="Portrait of Faizan Khokhar smiling with arms folded"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
                 <div className="space-y-4 border-t border-[#DCE3EB] bg-white p-6">
@@ -198,12 +198,6 @@ export default function AboutPage() {
                       </a>
                     </div>
                   </div>
-
-                  <p className="rounded-lg border border-dashed border-[#DCE3EB] bg-[#F5F7FA] px-3.5 py-2.5 text-xs text-[#667085]">
-                    Optional portrait slot: a professional photograph can be
-                    placed here whenever supplied, while keeping this layout
-                    clean and balanced without one.
-                  </p>
                 </div>
               </div>
             </div>
