@@ -1,17 +1,25 @@
 export const siteConfig = {
   name: "Faizan Khokhar",
-  title: "Digital Growth & Automation Specialist",
+  title: "Performance Marketing & Tracking Specialist",
   supportingFocus:
-    "Performance Marketing · Marketing Technology · E-commerce · Business Automation",
+    "Paid Ads · Conversion Tracking · GA4 & GTM · Marketing Automation",
   tagline:
-    "Helping businesses acquire customers, build better digital experiences, automate operations, and explore global sourcing opportunities.",
+    "I set up the tracking, campaigns and automation that turn paid traffic into measurable sales — for e-commerce and service businesses worldwide.",
   domain: "faizankhokhar.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://faizankhokhar.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.faizankhokhar.com",
   location: "Pakistan",
   availability: "Available for international projects worldwide",
   linkedinUrl: "https://www.linkedin.com/in/faizan-khokhar-45685928a/",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@faizankhokhar.com",
   contactEmailActive: process.env.NEXT_PUBLIC_CONTACT_EMAIL_ACTIVE === "true",
+  /** Calendly booking page used by every "Book a call" button. */
+  bookingUrl:
+    process.env.NEXT_PUBLIC_BOOKING_URL || "https://calendly.com/faizankhokhar040/30min",
+  bookingLabel: "Book a Free Audit Call",
+  /** WhatsApp number in international format, digits only. */
+  whatsappNumber:
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "923035429187",
+  responseTime: "I reply to every enquiry within 1 business day.",
   logo: {
     src: "/brand/fk-logo-header.png",
     footerSrc: "/brand/fk-logo-footer.png",
@@ -25,10 +33,12 @@ export const siteConfig = {
     { label: "Services", href: "/services/" },
     { label: "Portfolio", href: "/portfolio/" },
     { label: "Experience", href: "/experience/" },
-    { label: "Insights", href: "/insights/" },
     { label: "Contact", href: "/contact/" },
   ],
 } as const;
 
 export const approvedAboutPositioning =
-  "I’m Faizan Khokhar, a Digital Growth & Automation Specialist with 6+ years of experience working across digital marketing, marketing technology, e-commerce development, business automation, lead generation, and global product sourcing. I help businesses connect marketing, technology, and operations to create practical solutions that support growth.";
+  "I’m Faizan Khokhar, a performance marketing and tracking specialist with 6+ years of experience. I help e-commerce and service businesses stop guessing where their ad spend goes: I set up clean conversion tracking (GA4, GTM, Meta CAPI), run and optimise paid campaigns, and connect the website, CRM and automations behind them, so every lead and sale can be traced back to what produced it."
+
+/** Set to true once at least two real articles exist in src/data/insights.ts. */
+export const insightsPublished = false;
