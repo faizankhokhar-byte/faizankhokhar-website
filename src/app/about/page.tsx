@@ -8,9 +8,9 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { siteConfig, approvedAboutPositioning } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About Faizan Khokhar | Digital Growth & Automation Specialist",
+  title: "About Faizan Khokhar | Performance Marketing & Tracking Specialist",
   description:
-    "Learn about Faizan Khokhar’s practical approach to performance marketing, marketing technology, e-commerce development, business automation, and global product sourcing.",
+    "Faizan Khokhar is a performance marketing and conversion tracking specialist helping e-commerce and service businesses turn ad spend into measurable sales.",
   alternates: {
     canonical: "/about/",
   },
@@ -96,8 +96,7 @@ export default function AboutPage() {
                 About
               </p>
               <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
-                Connecting marketing, technology, and operations with practical
-                execution.
+                Clean data first. Then campaigns that scale on it.
               </h1>
 
               <blockquote className="mt-8 rounded-2xl border border-[#B8EFE6] bg-[#ECFDFA]/70 p-6 text-base leading-relaxed font-medium text-[#101828] md:text-lg">
@@ -298,8 +297,9 @@ export default function AboutPage() {
       <CtaBanner
         heading="Ready to discuss your business priorities?"
         description="Tell me what you’re working on and where you want clearer execution. I work with businesses internationally across time zones."
-        primaryLabel="Start a Conversation"
-        primaryHref="/contact/"
+        primaryLabel={siteConfig.bookingLabel}
+        primaryHref={siteConfig.bookingUrl}
+        primaryExternal
         secondaryLabel="Explore Services"
         secondaryHref="/services/"
         trackingLocation="about_final_cta"
