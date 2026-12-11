@@ -7,6 +7,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { ServiceCard } from "@/components/ServiceCard";
 import { getInsightBySlug, insightDrafts } from "@/data/insights";
 import { getServiceBySlug } from "@/data/services";
+import { insightsPublished } from "@/lib/site-config";
 
 interface InsightDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -41,7 +42,7 @@ export default async function InsightDetailPage({
   const { slug } = await params;
   const article = getInsightBySlug(slug);
 
-  if (!article) {
+  if (!article || !insightsPublished) {
     notFound();
   }
 
