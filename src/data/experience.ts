@@ -58,42 +58,26 @@ export const confirmedDomains: ConfirmedCapabilityDomain[] = [
   },
 ];
 
+export interface TimelineEntry {
+  role: string;
+  organization: string; // e.g. "Independent Practice" or "UK e-commerce brand (anonymised)"
+  dates: string; // e.g. "2022 – Present"
+  highlights: string[];
+}
+
 /**
- * Editable placeholders for confirmed timeline entries.
- * Intentionally contains zero fabricated employers, dates, or credentials.
+ * Real career entries, newest first. The "Career timeline" section on
+ * /experience/ stays hidden until at least one entry is added here.
+ *
+ * Example:
+ * {
+ *   role: "Performance Marketing & Tracking Specialist",
+ *   organization: "Independent Practice",
+ *   dates: "2022 – Present",
+ *   highlights: [
+ *     "Set up GA4, GTM and Meta CAPI tracking for e-commerce clients",
+ *     "Managed Google and Meta ad budgets for lead-gen campaigns",
+ *   ],
+ * },
  */
-export const editableExperienceSlots: EditableExperienceSlot[] = [
-  {
-    id: "slot-1",
-    slotLabel: "Role / Engagement Slot 01",
-    guidance:
-      "Add your current or most recent independent consulting practice or confirmed leadership/specialist role here.",
-    fieldsToConfirm: [
-      "Role title & organization (or Independent Practice)",
-      "Verified start and end dates",
-      "Confirmed scope of responsibilities and business focus",
-    ],
-  },
-  {
-    id: "slot-2",
-    slotLabel: "Role / Engagement Slot 02",
-    guidance:
-      "Add a confirmed previous role, long-term client engagement, or cross-functional digital growth position.",
-    fieldsToConfirm: [
-      "Role title & organization (with permission to name, or anonymized industry descriptor)",
-      "Verified date range",
-      "Specific deliverables owned personally vs. team contributions",
-    ],
-  },
-  {
-    id: "slot-3",
-    slotLabel: "Role / Engagement Slot 03",
-    guidance:
-      "Add earlier foundational experience in marketing, e-commerce, operations, or sourcing.",
-    fieldsToConfirm: [
-      "Role title & organization",
-      "Verified date range",
-      "Confirmed responsibilities",
-    ],
-  },
-];
+export const timelineEntries: TimelineEntry[] = [];
