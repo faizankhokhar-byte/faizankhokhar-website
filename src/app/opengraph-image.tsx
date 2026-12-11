@@ -9,7 +9,7 @@ export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
   const photo = await readFile(
-    path.join(process.cwd(), "public/images/faizan-hero-cutout-waist.png")
+    path.join(process.cwd(), "public", siteConfig.portraitImage)
   );
   const photoSrc = `data:image/png;base64,${photo.toString("base64")}`;
 

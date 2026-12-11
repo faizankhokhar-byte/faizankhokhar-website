@@ -1,12 +1,18 @@
 import type { MetadataRoute } from "next";
-import { insightsPublished, siteConfig } from "@/lib/site-config";
+import {
+  insightsPublished,
+  siteConfig,
+  siteLastUpdated,
+} from "@/lib/site-config";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/portfolio";
 import { insightDrafts } from "@/data/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
-  const lastModified = new Date();
+  // A real content date, not the build time: Google ignores lastmod dates
+  // that change on every deploy.
+  const lastModified = new Date(`${siteLastUpdated}T00:00:00Z`);
 
   const staticRoutes = [
     "/",

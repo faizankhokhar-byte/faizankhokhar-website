@@ -10,6 +10,21 @@ export const siteConfig = {
   location: "Pakistan",
   availability: "Available for international projects worldwide",
   linkedinUrl: "https://www.linkedin.com/in/faizan-khokhar-45685928a/",
+  /**
+   * Every public profile that belongs to Faizan. They are linked in the footer
+   * and on the About page, and listed as `sameAs` in the structured data so
+   * Google treats them and this site as the same person. Add new profiles here.
+   */
+  socialProfiles: [
+    {
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/faizan-khokhar-45685928a/",
+    },
+    { label: "Facebook", url: "https://www.facebook.com/faizan.khokharr/" },
+    { label: "Instagram", url: "https://www.instagram.com/faizan.khokharr/" },
+  ],
+  /** Main portrait, used on the homepage, in link previews and in the structured data. */
+  portraitImage: "/images/faizan-khokhar-performance-marketing-specialist.png",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@faizankhokhar.com",
   contactEmailActive: process.env.NEXT_PUBLIC_CONTACT_EMAIL_ACTIVE === "true",
   /** Calendly booking page used by every "Book a call" button. */
@@ -39,6 +54,12 @@ export const siteConfig = {
 
 export const approvedAboutPositioning =
   "I’m Faizan Khokhar, a performance marketing and tracking specialist with 6+ years of experience. I help e-commerce and service businesses stop guessing where their ad spend goes: I set up clean conversion tracking (GA4, GTM, Meta CAPI), run and optimise paid campaigns, and connect the website, CRM and automations behind them, so every lead and sale can be traced back to what produced it."
+
+/**
+ * Date shown to search engines as "last modified" in the sitemap.
+ * Change it whenever you edit page content (format YYYY-MM-DD).
+ */
+export const siteLastUpdated = "2026-12-11";
 
 /** Set to true once at least two real articles exist in src/data/insights.ts. */
 export const insightsPublished = false;

@@ -2,10 +2,24 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheck, Globe, Linkedin, Mail, MessageCircle } from "lucide-react";
+import {
+  CalendarCheck,
+  Facebook,
+  Globe,
+  Instagram,
+  Linkedin,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { services } from "@/data/services";
 import { trackEmailClick } from "@/lib/analytics";
+
+const profileIcons = {
+  LinkedIn: Linkedin,
+  Facebook: Facebook,
+  Instagram: Instagram,
+} as const;
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -49,20 +63,25 @@ export function Footer() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <Linkedin
-                  className="h-4 w-4 shrink-0 text-[#16B8A6]"
-                  aria-hidden="true"
-                />
-                <a
-                  href={siteConfig.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-white underline-offset-4 transition-colors hover:text-[#16B8A6] hover:underline"
-                >
-                  LinkedIn Profile
-                </a>
-              </div>
+              {siteConfig.socialProfiles.map((profile) => {
+                const Icon = profileIcons[profile.label];
+                return (
+                  <div key={profile.url} className="flex items-center gap-2.5">
+                    <Icon
+                      className="h-4 w-4 shrink-0 text-[#16B8A6]"
+                      aria-hidden="true"
+                    />
+                    <a
+                      href={profile.url}
+                      target="_blank"
+                      rel="noopener noreferrer me"
+                      className="font-medium text-white underline-offset-4 transition-colors hover:text-[#16B8A6] hover:underline"
+                    >
+                      {profile.label}
+                    </a>
+                  </div>
+                );
+              })}
 
               {siteConfig.contactEmailActive ? (
                 <div className="flex items-center gap-2.5">

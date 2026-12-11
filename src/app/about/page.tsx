@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, Globe, Linkedin, ArrowRight } from "lucide-react";
+import {
+  CheckCircle2,
+  Facebook,
+  Globe,
+  Instagram,
+  Linkedin,
+  ArrowRight,
+} from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBanner } from "@/components/CtaBanner";
 import { siteConfig, approvedAboutPositioning } from "@/lib/site-config";
+import { jsonLd, profilePageSchema } from "@/lib/structured-data";
+
+const profileIcons = {
+  LinkedIn: Linkedin,
+  Facebook: Facebook,
+  Instagram: Instagram,
+} as const;
 
 export const metadata: Metadata = {
   title: "About Faizan Khokhar | Performance Marketing & Tracking Specialist",
@@ -86,6 +100,10 @@ const capabilityAreas = [
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(profilePageSchema())}
+      />
       <section className="border-b border-[#DCE3EB] bg-white py-14 md:py-20">
         <div className="container-site">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
@@ -96,7 +114,12 @@ export default function AboutPage() {
                 About
               </p>
               <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
-                Clean data first. Then campaigns that scale on it.
+                <span className="block text-xl leading-snug font-semibold tracking-normal text-[#0E8F81] md:text-2xl">
+                  About {siteConfig.name}
+                </span>
+                <span className="mt-3 block">
+                  Clean data first. Then campaigns that scale on it.
+                </span>
               </h1>
 
               <blockquote className="mt-8 rounded-2xl border border-[#B8EFE6] bg-[#ECFDFA]/70 p-6 text-base leading-relaxed font-medium text-[#101828] md:text-lg">
@@ -155,7 +178,7 @@ export default function AboutPage() {
               <div className="mx-auto max-w-[420px] lg:ml-auto">
                 <div className="flex justify-center px-4">
                   <Image
-                    src="/images/faizan-about-page-cutout.png"
+                    src="/images/faizan-khokhar-about.png"
                     alt="Portrait of Faizan Khokhar smiling with arms folded"
                     width={592}
                     height={860}
@@ -183,20 +206,28 @@ export default function AboutPage() {
                         international projects
                       </span>
                     </div>
-                    <div className="flex items-center gap-2.5">
-                      <Linkedin
-                        className="h-4 w-4 shrink-0 text-[#0E8F81]"
-                        aria-hidden="true"
-                      />
-                      <a
-                        href={siteConfig.linkedinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-[#101828] underline-offset-4 hover:text-[#0E8F81] hover:underline"
-                      >
-                        linkedin.com/in/faizan-khokhar-45685928a
-                      </a>
-                    </div>
+                    {siteConfig.socialProfiles.map((profile) => {
+                      const Icon = profileIcons[profile.label];
+                      return (
+                        <div
+                          key={profile.url}
+                          className="flex items-center gap-2.5"
+                        >
+                          <Icon
+                            className="h-4 w-4 shrink-0 text-[#0E8F81]"
+                            aria-hidden="true"
+                          />
+                          <a
+                            href={profile.url}
+                            target="_blank"
+                            rel="noopener noreferrer me"
+                            className="font-medium text-[#101828] underline-offset-4 hover:text-[#0E8F81] hover:underline"
+                          >
+                            {profile.label}: {siteConfig.name}
+                          </a>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

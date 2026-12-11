@@ -14,6 +14,12 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBanner } from "@/components/CtaBanner";
 import { MotionReveal } from "@/components/MotionReveal";
 import { siteConfig, approvedAboutPositioning } from "@/lib/site-config";
+import {
+  jsonLd,
+  personSchema,
+  professionalServiceSchema,
+  websiteSchema,
+} from "@/lib/structured-data";
 import { getServicesByPillar, servicePillars } from "@/data/services";
 import { caseStudies } from "@/data/portfolio";
 
@@ -60,52 +66,19 @@ const processSteps = [
 ];
 
 export default function HomePage() {
-  const personSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.name,
-    jobTitle: siteConfig.title,
-    url: siteConfig.url,
-    sameAs: [siteConfig.linkedinUrl],
-    homeLocation: {
-      "@type": "Country",
-      name: siteConfig.location,
-    },
-    description: siteConfig.tagline,
-  };
-
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: `${siteConfig.name} | ${siteConfig.title}`,
-    url: siteConfig.url,
-    image: `${siteConfig.url.replace(/\/$/, "")}/images/faizan-hero-cutout-waist.png`,
-    description: siteConfig.tagline,
-    founder: { "@type": "Person", name: siteConfig.name },
-    areaServed: "Worldwide",
-    address: { "@type": "PostalAddress", addressCountry: "PK" },
-    sameAs: [siteConfig.linkedinUrl],
-    knowsAbout: [
-      "Performance marketing",
-      "Google Ads",
-      "Meta Ads",
-      "Conversion tracking",
-      "Google Analytics 4",
-      "Google Tag Manager",
-      "Meta Conversions API",
-      "Marketing automation",
-    ],
-  };
-
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={jsonLd(websiteSchema())}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={jsonLd(personSchema())}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(professionalServiceSchema())}
       />
 
       {/* Hero Section */}
@@ -118,7 +91,12 @@ export default function HomePage() {
               </p>
 
               <h1 className="mt-6 font-heading text-4xl leading-[1.12] font-bold tracking-tight text-[#101828] sm:text-5xl lg:text-[54px]">
-                Stop guessing where your ad spend goes.
+                <span className="block text-xl leading-snug font-semibold tracking-normal text-[#0E8F81] sm:text-2xl">
+                  Hi, I’m {siteConfig.name}.
+                </span>
+                <span className="mt-3 block">
+                  Stop guessing where your ad spend goes.
+                </span>
               </h1>
 
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#475467]">
@@ -165,7 +143,7 @@ export default function HomePage() {
             <div className="flex items-end justify-center lg:col-span-5 lg:justify-end">
               <div className="relative flex w-full max-w-[340px] items-end justify-center sm:max-w-[400px] lg:max-w-[460px]">
                 <Image
-                  src="/images/faizan-hero-cutout-waist.png"
+                  src={siteConfig.portraitImage}
                   alt="Portrait of Faizan Khokhar, Performance Marketing and Tracking Specialist"
                   width={636}
                   height={800}
@@ -416,7 +394,7 @@ export default function HomePage() {
             <div className="order-2 flex items-center justify-center lg:order-1 lg:col-span-5 lg:justify-start">
               <div className="w-full max-w-[360px] border-b border-[#DCE3EB] sm:max-w-[400px] lg:max-w-[440px]">
                 <Image
-                  src="/images/faizan-about-cutout.png"
+                  src="/images/faizan-khokhar-portrait.png"
                   alt="Side-angle portrait of Faizan Khokhar looking toward the About section"
                   width={529}
                   height={484}
