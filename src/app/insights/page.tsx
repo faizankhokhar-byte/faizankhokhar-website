@@ -3,7 +3,9 @@ import { Info } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { InsightsFilter } from "@/components/InsightsFilter";
 import { CtaBanner } from "@/components/CtaBanner";
+import { notFound } from "next/navigation";
 import { insightCategories, insightDrafts } from "@/data/insights";
+import { insightsPublished } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Insights & Editorial Notes | Faizan Khokhar",
@@ -15,6 +17,9 @@ export const metadata: Metadata = {
 };
 
 export default function InsightsPage() {
+  // Hidden until real articles are published (see insightsPublished in site-config).
+  if (!insightsPublished) notFound();
+
   return (
     <>
       <section className="border-b border-[#DCE3EB] bg-white py-14 md:py-20">
