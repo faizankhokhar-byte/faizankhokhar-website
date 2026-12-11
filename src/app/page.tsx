@@ -79,7 +79,7 @@ export default function HomePage() {
     "@type": "ProfessionalService",
     name: `${siteConfig.name} | ${siteConfig.title}`,
     url: siteConfig.url,
-    image: `${siteConfig.url.replace(/\/$/, "")}/images/faizan-hero-cutout.png`,
+    image: `${siteConfig.url.replace(/\/$/, "")}/images/faizan-hero-cutout-waist.png`,
     description: siteConfig.tagline,
     founder: { "@type": "Person", name: siteConfig.name },
     areaServed: "Worldwide",
@@ -163,14 +163,14 @@ export default function HomePage() {
             </div>
 
             <div className="flex items-end justify-center lg:col-span-5 lg:justify-end">
-              <div className="relative flex w-full max-w-[330px] items-end justify-center sm:max-w-[360px] lg:max-w-[390px]">
+              <div className="relative flex w-full max-w-[340px] items-end justify-center sm:max-w-[400px] lg:max-w-[460px]">
                 <Image
-                  src="/images/faizan-hero-cutout.png"
+                  src="/images/faizan-hero-cutout-waist.png"
                   alt="Portrait of Faizan Khokhar, Performance Marketing and Tracking Specialist"
                   width={636}
-                  height={1115}
+                  height={800}
                   priority
-                  sizes="(max-width: 640px) 330px, (max-width: 1024px) 360px, 390px"
+                  sizes="(max-width: 640px) 340px, (max-width: 1024px) 400px, 460px"
                   className="block h-auto w-full select-none"
                 />
               </div>
