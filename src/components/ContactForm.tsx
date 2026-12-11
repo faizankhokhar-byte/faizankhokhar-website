@@ -276,11 +276,19 @@ export function ContactForm() {
             />
             <div className="min-w-0 flex-1">
               <h2 className="font-heading text-lg font-bold text-[#101828]">
-                Validation Passed (Email Delivery Not Yet Configured)
+                Your message wasn’t sent. Please book a call instead
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#475467]">
                 {submission.message}
               </p>
+              <a
+                href={siteConfig.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center rounded-lg bg-[#101828] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D2939]"
+              >
+                {siteConfig.bookingLabel}
+              </a>
 
               {submission.validatedSummary ? (
                 <dl className="mt-4 grid grid-cols-1 gap-2 rounded-xl border border-amber-200 bg-white p-4 text-xs sm:grid-cols-2">

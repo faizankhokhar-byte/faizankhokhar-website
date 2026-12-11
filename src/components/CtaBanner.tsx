@@ -6,6 +6,7 @@ interface CtaBannerProps {
   description: string;
   primaryLabel: string;
   primaryHref: string;
+  primaryExternal?: boolean;
   secondaryLabel?: string;
   secondaryHref?: string;
   trackingLocation: string;
@@ -17,6 +18,7 @@ export function CtaBanner({
   description,
   primaryLabel,
   primaryHref,
+  primaryExternal = false,
   secondaryLabel,
   secondaryHref,
   trackingLocation,
@@ -42,6 +44,7 @@ export function CtaBanner({
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <ButtonLink
                 href={primaryHref}
+                external={primaryExternal}
                 variant="teal"
                 size="lg"
                 showArrow

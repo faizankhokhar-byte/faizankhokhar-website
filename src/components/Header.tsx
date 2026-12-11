@@ -76,19 +76,21 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href="/contact/"
+          <a
+            href={siteConfig.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() =>
               trackCtaClick({
-                cta_label: "Let’s Talk",
+                cta_label: "Book a Call",
                 cta_location: "header",
-                destination: "/contact/",
+                destination: siteConfig.bookingUrl,
               })
             }
             className="inline-flex items-center justify-center rounded-lg bg-[#101828] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1D2939]"
           >
-            Let’s Talk
-          </Link>
+            Book a Call
+          </a>
         </div>
 
         <button
@@ -134,19 +136,21 @@ export function Header() {
               );
             })}
             <div className="mt-3 border-t border-[#DCE3EB] pt-3">
-              <Link
-                href="/contact/"
+              <a
+                href={siteConfig.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() =>
                   trackCtaClick({
-                    cta_label: "Let’s Talk",
+                    cta_label: "Book a Call",
                     cta_location: "mobile_menu",
-                    destination: "/contact/",
+                    destination: siteConfig.bookingUrl,
                   })
                 }
                 className="flex w-full items-center justify-center rounded-lg bg-[#101828] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1D2939]"
               >
-                Let’s Talk
-              </Link>
+                Book a Call
+              </a>
             </div>
           </nav>
         </div>

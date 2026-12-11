@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Globe, Linkedin, Mail } from "lucide-react";
+import { CalendarCheck, Globe, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { services } from "@/data/services";
 import { trackEmailClick } from "@/lib/analytics";
@@ -64,38 +64,52 @@ export function Footer() {
                 </a>
               </div>
 
-              <div className="flex items-start gap-2.5">
-                <Mail
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#16B8A6]"
+              {siteConfig.contactEmailActive ? (
+                <div className="flex items-center gap-2.5">
+                  <Mail
+                    className="h-4 w-4 shrink-0 text-[#16B8A6]"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={`mailto:${siteConfig.contactEmail}`}
+                    onClick={() => trackEmailClick("footer")}
+                    className="font-medium text-white underline-offset-4 transition-colors hover:text-[#16B8A6] hover:underline"
+                  >
+                    {siteConfig.contactEmail}
+                  </a>
+                </div>
+              ) : null}
+
+              {siteConfig.whatsappNumber ? (
+                <div className="flex items-center gap-2.5">
+                  <MessageCircle
+                    className="h-4 w-4 shrink-0 text-[#16B8A6]"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={`https://wa.me/${siteConfig.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-white underline-offset-4 transition-colors hover:text-[#16B8A6] hover:underline"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+              ) : null}
+
+              <div className="flex items-center gap-2.5">
+                <CalendarCheck
+                  className="h-4 w-4 shrink-0 text-[#16B8A6]"
                   aria-hidden="true"
                 />
-                <div>
-                  {siteConfig.contactEmailActive ? (
-                    <a
-                      href={`mailto:${siteConfig.contactEmail}`}
-                      onClick={() => trackEmailClick("footer")}
-                      className="font-medium text-white underline-offset-4 transition-colors hover:text-[#16B8A6] hover:underline"
-                    >
-                      {siteConfig.contactEmail}
-                    </a>
-                  ) : (
-                    <div className="space-y-0.5">
-                      <span className="font-medium text-white">
-                        {siteConfig.contactEmail}
-                      </span>
-                      <span className="block text-xs text-white/70">
-                        Configurable placeholder. Use the{" "}
-                        <Link
-                          href="/contact/"
-                          className="text-[#16B8A6] underline underline-offset-2 hover:text-white"
-                        >
-                          enquiry page
-                        </Link>{" "}
-                        or LinkedIn until activated.
-                      </span>
-                    </div>
-                  )}
-                </div>
+                <a
+                  href={siteConfig.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-white underline-offset-4 transition-colors hover:text-[#16B8A6] hover:underline"
+                >
+                  {siteConfig.bookingLabel}
+                </a>
               </div>
             </div>
           </div>
