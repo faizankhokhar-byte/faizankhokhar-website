@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { insightsPublished, siteConfig } from "@/lib/site-config";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/portfolio";
 import { insightDrafts } from "@/data/insights";
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/",
     "/portfolio/",
     "/experience/",
-    "/insights/",
+    ...(insightsPublished ? ["/insights/"] : []),
     "/contact/",
     "/privacy-policy/",
     "/terms/",
@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  const insightRoutes = insightDrafts.map((article) => ({
+  const insightRoutes = (insightsPublished ? insightDrafts : []).map((article) => ({
     url: `${baseUrl}/insights/${article.slug}/`,
     lastModified,
     changeFrequency: "monthly" as const,

@@ -41,20 +41,11 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} | ${siteConfig.title}`,
     description: siteConfig.tagline,
-    images: [
-      {
-        url: "/images/hero-workspace.jpg",
-        width: 1200,
-        height: 900,
-        alt: "Minimal modern workspace representing digital growth and automation consulting",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} | ${siteConfig.title}`,
     description: siteConfig.tagline,
-    images: ["/images/hero-workspace.jpg"],
   },
   icons: {
     icon: "/brand/faizan-khokhar-logo.png",

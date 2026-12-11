@@ -20,7 +20,7 @@ import { caseStudies } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: `${siteConfig.name} | ${siteConfig.title}`,
   description:
-    "I help businesses grow through performance marketing, marketing technology, e-commerce development, business automation, and global sourcing. Working with businesses worldwide.",
+    "Performance marketing and conversion tracking specialist. I set up GA4, GTM, Meta CAPI, paid campaigns and automation so e-commerce and service businesses can see exactly which ad spend drives sales.",
   alternates: {
     canonical: "/",
   },
@@ -74,11 +74,38 @@ export default function HomePage() {
     description: siteConfig.tagline,
   };
 
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: `${siteConfig.name} | ${siteConfig.title}`,
+    url: siteConfig.url,
+    image: `${siteConfig.url.replace(/\/$/, "")}/images/faizan-hero-cutout.png`,
+    description: siteConfig.tagline,
+    founder: { "@type": "Person", name: siteConfig.name },
+    areaServed: "Worldwide",
+    address: { "@type": "PostalAddress", addressCountry: "PK" },
+    sameAs: [siteConfig.linkedinUrl],
+    knowsAbout: [
+      "Performance marketing",
+      "Google Ads",
+      "Meta Ads",
+      "Conversion tracking",
+      "Google Analytics 4",
+      "Google Tag Manager",
+      "Meta Conversions API",
+      "Marketing automation",
+    ],
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
 
       {/* Hero Section */}
@@ -87,17 +114,17 @@ export default function HomePage() {
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="pb-4 lg:col-span-7 lg:pb-20">
               <p className="inline-flex items-center gap-2 rounded-full border border-[#B8EFE6] bg-[#ECFDFA] px-3.5 py-1.5 text-xs font-semibold tracking-[0.12em] text-[#0E8F81] uppercase">
-                DIGITAL GROWTH &amp; AUTOMATION SPECIALIST
+                PERFORMANCE MARKETING &amp; TRACKING SPECIALIST
               </p>
 
               <h1 className="mt-6 font-heading text-4xl leading-[1.12] font-bold tracking-tight text-[#101828] sm:text-5xl lg:text-[54px]">
-                Building Digital Systems That Drive Business Growth.
+                Stop guessing where your ad spend goes.
               </h1>
 
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#475467]">
-                I help businesses grow through performance marketing, marketing
-                technology, e-commerce development, business automation, and
-                global sourcing.
+                I set up the tracking, campaigns and automation that turn paid
+                traffic into measurable sales, for e-commerce and service
+                businesses worldwide.
               </p>
 
               <p className="mt-4 flex items-center gap-2 text-sm font-medium text-[#667085]">
@@ -107,23 +134,24 @@ export default function HomePage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <ButtonLink
-                  href="/contact/"
+                  href={siteConfig.bookingUrl}
+                  external
                   variant="primary"
                   size="lg"
                   showArrow
                   trackingLocation="home_hero"
-                  trackingLabel="Let’s Work Together"
+                  trackingLabel={siteConfig.bookingLabel}
                 >
-                  Let’s Work Together
+                  {siteConfig.bookingLabel}
                 </ButtonLink>
                 <ButtonLink
-                  href="/portfolio/"
+                  href="/services/"
                   variant="secondary"
                   size="lg"
                   trackingLocation="home_hero"
-                  trackingLabel="Explore My Work"
+                  trackingLabel="See How I Work"
                 >
-                  Explore My Work
+                  See How I Work
                 </ButtonLink>
               </div>
 
@@ -138,7 +166,7 @@ export default function HomePage() {
               <div className="relative flex w-full max-w-[330px] items-end justify-center sm:max-w-[360px] lg:max-w-[390px]">
                 <Image
                   src="/images/faizan-hero-cutout.png"
-                  alt="Portrait of Faizan Khokhar, Digital Growth and Automation Specialist"
+                  alt="Portrait of Faizan Khokhar, Performance Marketing and Tracking Specialist"
                   width={636}
                   height={1115}
                   priority
@@ -160,22 +188,21 @@ export default function HomePage() {
                 Positioning
               </p>
               <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#101828]">
-                Connecting Marketing, Technology &amp; Business Operations.
+                Most ad accounts aren’t short of budget. They’re short of reliable data.
               </h2>
             </div>
             <div className="space-y-4 text-base leading-relaxed text-[#475467] lg:col-span-7">
               <p>
-                Most businesses don’t suffer from a shortage of tools. They
-                suffer from disconnected execution. Ad accounts run without
-                clean conversion tracking, websites don’t align with campaigns,
-                leads sit in spreadsheets, and sourcing conversations happen in
-                fragmented threads.
+                Campaigns get scaled on numbers nobody trusts. Conversions are
+                double-counted or missing, Google Ads and Meta disagree with
+                the store, and leads go to a spreadsheet nobody follows up.
+                The result is wasted spend and decisions made on guesswork.
               </p>
               <p>
-                I work directly with founders and business teams as an
-                independent specialist, bringing together acquisition, tracking,
-                web development, workflow automation, and product sourcing so
-                each piece supports the next.
+                I fix the foundation first: clean GA4, GTM and Meta Conversions
+                API tracking. Then I run and optimise campaigns on that data,
+                and connect the website, CRM and follow-up automations behind
+                them, so you can see exactly which spend produces revenue.
               </p>
             </div>
           </MotionReveal>
@@ -275,15 +302,14 @@ export default function HomePage() {
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-                Selected Work
+                Project Blueprints
               </p>
               <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#101828] md:text-4xl">
-                How projects are structured in practice.
+                How I’d structure your project.
               </h2>
               <p className="mt-3 text-base text-[#667085]">
-                Explore concept case studies showing my architecture,
-                deliverables, and collaboration workflow, presented
-                transparently without fabricated client claims.
+                Example blueprints showing the architecture, deliverables and
+                workflow behind a typical engagement, step by step.
               </p>
             </div>
             <ButtonLink
@@ -291,9 +317,9 @@ export default function HomePage() {
               variant="secondary"
               showArrow
               trackingLocation="home_portfolio"
-              trackingLabel="View Portfolio"
+              trackingLabel="View All Blueprints"
             >
-              View Portfolio
+              View All Blueprints
             </ButtonLink>
           </div>
 
@@ -437,8 +463,8 @@ export default function HomePage() {
                       Cross-Functional Fluency
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-[#667085]">
-                      Marketing, analytics, web, automation, and sourcing aligned
-                      under one commercial lens.
+                      Ads, tracking, website and CRM handled together, so
+                      nothing breaks between the tools.
                     </p>
                   </div>
                 </div>
@@ -472,10 +498,11 @@ export default function HomePage() {
       {/* Final CTA */}
       <CtaBanner
         eyebrow="Next Step"
-        heading="Let’s Build Something That Moves Your Business Forward."
-        description="Share your current priorities, whether you need cleaner paid acquisition, reliable tracking, an e-commerce build, workflow automation, or supplier research, and I’ll outline a practical path forward."
-        primaryLabel="Let’s Work Together"
-        primaryHref="/contact/"
+        heading="Find out what your tracking is missing."
+        description="Book a free 30-minute audit call. We’ll look at your ad accounts and tracking together, and you’ll leave with a clear list of what to fix first, whether or not we work together."
+        primaryLabel={siteConfig.bookingLabel}
+        primaryHref={siteConfig.bookingUrl}
+        primaryExternal
         secondaryLabel="Browse Services"
         secondaryHref="/services/"
         trackingLocation="home_final_cta"
