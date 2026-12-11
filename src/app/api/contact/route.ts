@@ -178,7 +178,7 @@ export async function POST(request: NextRequest) {
         ok: true,
         mode: "demo_unconfigured",
         message:
-          "Your enquiry passed client and server validation, but live email delivery is not configured on this deployment yet. No message was sent or stored.",
+          "Sorry, the form couldn’t send your message right now, so nothing was delivered. Please book a free call instead, or message me on LinkedIn, and I’ll get back to you quickly.",
         missingEnv,
         validatedSummary: {
           fullName,
