@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Globe, Info, Linkedin, Mail, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck,
+  Clock,
+  Globe,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  ShieldCheck,
+} from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
 import { siteConfig } from "@/lib/site-config";
@@ -8,19 +17,13 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Contact & Project Enquiry | Faizan Khokhar",
   description:
-    "Start a conversation about performance marketing, marketing technology, email systems, lead generation, web development, business automation, social media, LinkedIn outreach, or global sourcing.",
+    "Book a free 30-minute audit call or send a project enquiry about paid ads, conversion tracking, GA4/GTM, marketing automation, web development or sourcing.",
   alternates: {
     canonical: "/contact/",
   },
 };
 
 export default function ContactPage() {
-  const isDeliveryConfigured = Boolean(
-    process.env.RESEND_API_KEY?.trim() &&
-      process.env.CONTACT_TO_EMAIL?.trim() &&
-      process.env.CONTACT_FROM_EMAIL?.trim()
-  );
-
   return (
     <section className="bg-[#F5F7FA] py-14 md:py-20">
       <div className="container-site">
@@ -33,11 +36,12 @@ export default function ContactPage() {
             Contact &amp; Enquiry
           </p>
           <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
-            Tell me about what you’re building.
+            Let’s find what’s holding your ads back.
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-[#475467]">
-            Share a clear summary of your goals, current tools, and timeline. I
-            work directly with international clients and teams from Pakistan.
+            The fastest way to start is a free 30-minute audit call. Prefer
+            writing? Send the form below with your goals, current tools and
+            timeline. {siteConfig.responseTime}
           </p>
         </div>
 
@@ -46,8 +50,18 @@ export default function ContactPage() {
           <div className="lg:col-span-8">
             <Suspense
               fallback={
-                <div className="rounded-2xl border border-[#DCE3EB] bg-white p-8 text-sm text-[#667085]">
-                  Loading project enquiry form...
+                <div
+                  aria-hidden="true"
+                  className="animate-pulse space-y-5 rounded-2xl border border-[#DCE3EB] bg-white p-8"
+                >
+                  <div className="h-6 w-1/3 rounded bg-[#F5F7FA]" />
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="h-11 rounded-lg bg-[#F5F7FA]" />
+                    <div className="h-11 rounded-lg bg-[#F5F7FA]" />
+                  </div>
+                  <div className="h-11 rounded-lg bg-[#F5F7FA]" />
+                  <div className="h-32 rounded-lg bg-[#F5F7FA]" />
+                  <div className="h-12 w-40 rounded-xl bg-[#F5F7FA]" />
                 </div>
               }
             >
@@ -57,6 +71,29 @@ export default function ContactPage() {
 
           {/* Direct Channels & Honesty Notice */}
           <aside className="space-y-6 lg:col-span-4">
+            <div className="rounded-2xl border border-[#101828] bg-[#101828] p-6 text-white">
+              <CalendarCheck
+                className="h-6 w-6 text-[#16B8A6]"
+                aria-hidden="true"
+              />
+              <h2 className="mt-3 font-heading text-lg font-bold text-white">
+                Free 30-minute audit call
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+                We review your ad accounts and tracking together on Google
+                Meet. You leave with a clear list of what to fix first.
+              </p>
+              <a
+                href={siteConfig.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#16B8A6] px-5 py-3 text-sm font-semibold text-[#101828] transition-colors hover:bg-[#13A494]"
+              >
+                Pick a time
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+
             <div className="rounded-2xl border border-[#DCE3EB] bg-white p-6">
               <h2 className="font-heading text-lg font-bold text-[#101828]">
                 Direct channels
@@ -81,36 +118,43 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 border-t border-[#DCE3EB] pt-4">
-                  <Mail
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#0E8F81]"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="font-semibold text-[#101828]">Email</p>
-                    {siteConfig.contactEmailActive ? (
+                {siteConfig.contactEmailActive ? (
+                  <div className="flex items-start gap-3 border-t border-[#DCE3EB] pt-4">
+                    <Mail
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[#0E8F81]"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="font-semibold text-[#101828]">Email</p>
                       <a
                         href={`mailto:${siteConfig.contactEmail}`}
                         className="mt-0.5 block text-[#0E8F81] underline underline-offset-2 hover:text-[#101828]"
                       >
                         {siteConfig.contactEmail}
                       </a>
-                    ) : (
-                      <div className="mt-0.5 space-y-1">
-                        <p className="font-medium text-[#475467]">
-                          {siteConfig.contactEmail}
-                        </p>
-                        <p className="text-xs leading-relaxed text-[#667085]">
-                          Configurable placeholder address. Activate via{" "}
-                          <code className="rounded bg-[#F5F7FA] px-1 py-0.5 text-[11px]">
-                            NEXT_PUBLIC_CONTACT_EMAIL_ACTIVE=true
-                          </code>{" "}
-                          once this inbox is confirmed live.
-                        </p>
-                      </div>
-                    )}
+                    </div>
                   </div>
-                </div>
+                ) : null}
+
+                {siteConfig.whatsappNumber ? (
+                  <div className="flex items-start gap-3 border-t border-[#DCE3EB] pt-4">
+                    <MessageCircle
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[#0E8F81]"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="font-semibold text-[#101828]">WhatsApp</p>
+                      <a
+                        href={`https://wa.me/${siteConfig.whatsappNumber}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-0.5 block text-[#0E8F81] underline underline-offset-2 hover:text-[#101828]"
+                      >
+                        Send a message
+                      </a>
+                    </div>
+                  </div>
+                ) : null}
 
                 <div className="flex items-start gap-3 border-t border-[#DCE3EB] pt-4">
                   <Globe
@@ -130,39 +174,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {!isDeliveryConfigured ? (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6">
-                <div className="flex items-start gap-3">
-                  <Info
-                    className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
-                    aria-hidden="true"
-                  />
-                  <div className="text-xs leading-relaxed text-[#475467]">
-                    <p className="font-heading text-sm font-bold text-[#101828]">
-                      Form backend in validation mode
-                    </p>
-                    <p className="mt-1.5">
-                      Client/server validation and spam checks are active, while
-                      live email delivery awaits{" "}
-                      <code className="rounded bg-white px-1 py-0.5">
-                        RESEND_API_KEY
-                      </code>
-                      ,{" "}
-                      <code className="rounded bg-white px-1 py-0.5">
-                        CONTACT_TO_EMAIL
-                      </code>
-                      , and{" "}
-                      <code className="rounded bg-white px-1 py-0.5">
-                        CONTACT_FROM_EMAIL
-                      </code>
-                      . Until configured, the form will clearly report demo
-                      validation mode rather than falsely claiming delivery.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ) : null}
-
             <div className="rounded-2xl border border-[#DCE3EB] bg-white p-6">
               <div className="flex items-start gap-3">
                 <ShieldCheck
@@ -177,6 +188,10 @@ export default function ContactPage() {
                     I review every enquiry personally, checking fit, technical
                     requirements, and scope before suggesting a practical next
                     step or introductory call.
+                  </p>
+                  <p className="mt-2 flex items-center gap-1.5 font-medium text-[#475467]">
+                    <Clock className="h-3.5 w-3.5 text-[#0E8F81]" aria-hidden="true" />
+                    {siteConfig.responseTime}
                   </p>
                 </div>
               </div>
