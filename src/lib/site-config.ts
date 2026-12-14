@@ -9,7 +9,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.faizankhokhar.com",
   location: "Pakistan",
   availability: "Available for international projects worldwide",
-  linkedinUrl: "https://www.linkedin.com/in/faizan-khokhar-45685928a/",
+  linkedinUrl: "https://www.linkedin.com/in/faizankhokhar/",
   /**
    * Every public profile that belongs to Faizan. They are linked in the footer
    * and on the About page, and listed as `sameAs` in the structured data so
@@ -18,7 +18,7 @@ export const siteConfig = {
   socialProfiles: [
     {
       label: "LinkedIn",
-      url: "https://www.linkedin.com/in/faizan-khokhar-45685928a/",
+      url: "https://www.linkedin.com/in/faizankhokhar/",
     },
     { label: "Facebook", url: "https://www.facebook.com/faizan.khokharr/" },
     { label: "Instagram", url: "https://www.instagram.com/faizan.khokharr/" },
