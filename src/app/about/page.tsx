@@ -110,11 +110,8 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-                About
-              </p>
-              <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
-                <span className="block text-xl leading-snug font-semibold tracking-normal text-[#0E8F81] md:text-2xl">
+              <h1 className="font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
+                <span className="block font-sans text-xs leading-relaxed font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
                   About {siteConfig.name}
                 </span>
                 <span className="mt-3 block">

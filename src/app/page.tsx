@@ -86,15 +86,13 @@ export default function HomePage() {
         <div className="container-site">
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="pb-4 lg:col-span-7 lg:pb-20">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#B8EFE6] bg-[#ECFDFA] px-3.5 py-1.5 text-xs font-semibold tracking-[0.12em] text-[#0E8F81] uppercase">
-                PERFORMANCE MARKETING &amp; TRACKING SPECIALIST
-              </p>
-
-              <h1 className="mt-6 font-heading text-4xl leading-[1.12] font-bold tracking-tight text-[#101828] sm:text-5xl lg:text-[54px]">
-                <span className="block text-xl leading-snug font-semibold tracking-normal text-[#0E8F81] sm:text-2xl">
-                  Hi, I’m {siteConfig.name}.
+              <h1 className="font-heading text-4xl leading-[1.12] font-bold tracking-tight text-[#101828] sm:text-5xl lg:text-[54px]">
+                <span className="block font-sans text-xs leading-relaxed font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
+                  <span className="text-[#101828]">{siteConfig.name}</span>
+                  <span aria-hidden="true"> · </span>
+                  {siteConfig.title}
                 </span>
-                <span className="mt-3 block">
+                <span className="mt-5 block">
                   Stop guessing where your ad spend goes.
                 </span>
               </h1>
