@@ -63,7 +63,9 @@ function Block({ block }: { block: InsightBlock }) {
       );
     case "h3":
       return (
-        <h3 className="font-heading text-xl font-bold text-[#101828]">{block.text}</h3>
+        <h3 className="font-heading text-xl font-bold text-[#101828]">
+          {block.text}
+        </h3>
       );
     case "ul":
       return (
@@ -92,9 +94,13 @@ function Block({ block }: { block: InsightBlock }) {
     case "tip":
       return (
         <div className="flex items-start gap-3 rounded-2xl border border-[#B8EFE6] bg-[#ECFDFA] p-5 text-[#101828]">
-          <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-[#0E8F81]" aria-hidden="true" />
+          <Lightbulb
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#0E8F81]"
+            aria-hidden="true"
+          />
           <p>
-            <strong className="font-semibold">{block.title}:</strong> {block.text}
+            <strong className="font-semibold">{block.title}:</strong>{" "}
+            {block.text}
           </p>
         </div>
       );
@@ -121,7 +127,8 @@ export default async function InsightDetailPage({
     .filter((other) => other.slug !== article.slug)
     .slice(0, 3);
 
-  const updated = article.updatedAt && article.updatedAt !== article.publishedAt;
+  const updated =
+    article.updatedAt && article.updatedAt !== article.publishedAt;
 
   return (
     <>
@@ -130,99 +137,103 @@ export default async function InsightDetailPage({
         dangerouslySetInnerHTML={jsonLd(articleSchema(article))}
       />
       <article className="border-b border-[#DCE3EB] bg-white py-14 md:py-20">
-        <div className="container-site max-w-3xl">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Insights", href: "/insights/" },
-              { label: article.title },
-            ]}
-          />
-
-          <p className="text-xs font-semibold tracking-wide text-[#0E8F81] uppercase">
-            {article.category}
-          </p>
-
-          <h1 className="mt-4 font-heading text-3xl leading-[1.16] font-bold tracking-tight text-[#101828] sm:text-4xl">
-            {article.title}
-          </h1>
-
-          <p className="mt-5 text-lg leading-relaxed text-[#475467]">
-            {article.summary}
-          </p>
-
-          <div className="mt-7 flex items-center gap-3 border-y border-[#DCE3EB] py-4">
-            <Image
-              src="/images/faizan-khokhar-portrait.png"
-              alt={siteConfig.name}
-              width={44}
-              height={44}
-              className="h-11 w-11 rounded-full border border-[#DCE3EB] bg-[#F5F7FA] object-cover object-top"
+        <div className="container-site">
+          <div className="mx-auto max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Insights", href: "/insights/" },
+                { label: article.title },
+              ]}
             />
-            <div className="text-sm">
-              <p className="font-semibold text-[#101828]">
-                By{" "}
-                <Link
-                  href="/about/"
-                  rel="author"
-                  className="underline-offset-4 hover:text-[#0E8F81] hover:underline"
-                >
-                  {siteConfig.name}
-                </Link>
-              </p>
-              <p className="text-[#667085]">
-                {siteConfig.title} ·{" "}
-                <time dateTime={article.publishedAt}>
-                  {formatInsightDate(article.publishedAt)}
-                </time>
-                {updated ? (
-                  <>
-                    {" "}
-                    · Updated{" "}
-                    <time dateTime={article.updatedAt}>
-                      {formatInsightDate(article.updatedAt!)}
-                    </time>
-                  </>
-                ) : null}{" "}
-                · {readingTimeMinutes(article)} min read
-              </p>
+
+            <p className="text-xs font-semibold tracking-wide text-[#0E8F81] uppercase">
+              {article.category}
+            </p>
+
+            <h1 className="mt-4 font-heading text-3xl leading-[1.16] font-bold tracking-tight text-[#101828] sm:text-4xl">
+              {article.title}
+            </h1>
+
+            <p className="mt-5 text-lg leading-relaxed text-[#475467]">
+              {article.summary}
+            </p>
+
+            <div className="mt-7 flex items-center gap-3 border-y border-[#DCE3EB] py-4">
+              <Image
+                src="/images/faizan-khokhar-portrait.png"
+                alt={siteConfig.name}
+                width={44}
+                height={44}
+                className="h-11 w-11 rounded-full border border-[#DCE3EB] bg-[#F5F7FA] object-cover object-top"
+              />
+              <div className="text-sm">
+                <p className="font-semibold text-[#101828]">
+                  By{" "}
+                  <Link
+                    href="/about/"
+                    rel="author"
+                    className="underline-offset-4 hover:text-[#0E8F81] hover:underline"
+                  >
+                    {siteConfig.name}
+                  </Link>
+                </p>
+                <p className="text-[#667085]">
+                  {siteConfig.title} ·{" "}
+                  <time dateTime={article.publishedAt}>
+                    {formatInsightDate(article.publishedAt)}
+                  </time>
+                  {updated ? (
+                    <>
+                      {" "}
+                      · Updated{" "}
+                      <time dateTime={article.updatedAt}>
+                        {formatInsightDate(article.updatedAt!)}
+                      </time>
+                    </>
+                  ) : null}{" "}
+                  · {readingTimeMinutes(article)} min read
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="mt-10 space-y-6 text-base leading-relaxed text-[#475467] md:text-[17px]">
-            {article.body.map((block, index) => (
-              <Block key={index} block={block} />
-            ))}
-          </div>
-
-          {article.sources && article.sources.length > 0 ? (
-            <div className="mt-12 rounded-2xl border border-[#DCE3EB] bg-[#F5F7FA] p-6">
-              <h2 className="font-heading text-lg font-bold text-[#101828]">Sources</h2>
-              <ul className="mt-3 space-y-2 text-sm">
-                {article.sources.map((source) => (
-                  <li key={source.url}>
-                    <a
-                      href={source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-[#0E8F81] underline underline-offset-2 hover:text-[#101828]"
-                    >
-                      {source.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-10 space-y-6 text-base leading-relaxed text-[#475467] md:text-[17px]">
+              {article.body.map((block, index) => (
+                <Block key={index} block={block} />
+              ))}
             </div>
-          ) : null}
 
-          <div className="mt-12 border-t border-[#DCE3EB] pt-6">
-            <Link
-              href="/insights/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#101828] hover:text-[#0E8F81]"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              All insights
-            </Link>
+            {article.sources && article.sources.length > 0 ? (
+              <div className="mt-12 rounded-2xl border border-[#DCE3EB] bg-[#F5F7FA] p-6">
+                <h2 className="font-heading text-lg font-bold text-[#101828]">
+                  Sources
+                </h2>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {article.sources.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[#0E8F81] underline underline-offset-2 hover:text-[#101828]"
+                      >
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            <div className="mt-12 border-t border-[#DCE3EB] pt-6">
+              <Link
+                href="/insights/"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#101828] hover:text-[#0E8F81]"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                All insights
+              </Link>
+            </div>
           </div>
         </div>
       </article>
@@ -230,7 +241,9 @@ export default async function InsightDetailPage({
       {moreArticles.length > 0 ? (
         <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-20">
           <div className="container-site">
-            <h2 className="font-heading text-2xl font-bold text-[#101828]">More insights</h2>
+            <h2 className="font-heading text-2xl font-bold text-[#101828]">
+              More insights
+            </h2>
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
               {moreArticles.map((other) => (
                 <Link
@@ -265,7 +278,11 @@ export default async function InsightDetailPage({
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {relatedServices.map((service) => (
-                <ServiceCard key={service.slug} service={service} showPillarTag />
+                <ServiceCard
+                  key={service.slug}
+                  service={service}
+                  showPillarTag
+                />
               ))}
             </div>
           </div>
