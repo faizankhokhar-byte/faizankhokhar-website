@@ -69,7 +69,7 @@ export default async function OpenGraphImage() {
             Stop guessing where your ad spend goes.
           </div>
           <div style={{ fontSize: 26, color: "#CBD5E1", marginTop: 28 }}>
-            Ads · Conversion tracking · GA4 & GTM · Automation
+            Paid ads · Cold email · LinkedIn outreach · Tracking
           </div>
           <div
             style={{ fontSize: 26, fontWeight: 700, marginTop: 44, color: "white" }}

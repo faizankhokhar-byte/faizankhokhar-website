@@ -178,6 +178,7 @@ export default function ExperiencePage() {
                       {entry.dates}
                     </span>
                   </div>
+                  {entry.highlights.length > 0 ? (
                   <ul className="mt-4 space-y-2">
                     {entry.highlights.map((item) => (
                       <li
@@ -192,6 +193,7 @@ export default function ExperiencePage() {
                       </li>
                     ))}
                   </ul>
+                  ) : null}
                 </li>
               ))}
             </ol>

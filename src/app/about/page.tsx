@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  Briefcase,
   CheckCircle2,
   Facebook,
   Globe,
@@ -14,6 +15,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBanner } from "@/components/CtaBanner";
 import { siteConfig, approvedAboutPositioning } from "@/lib/site-config";
 import { jsonLd, profilePageSchema } from "@/lib/structured-data";
+import { timelineEntries } from "@/data/experience";
 
 const profileIcons = {
   LinkedIn: Linkedin,
@@ -24,7 +26,7 @@ const profileIcons = {
 export const metadata: Metadata = {
   title: "About Faizan Khokhar | Performance Marketing & Outbound Growth Specialist",
   description:
-    "Faizan Khokhar is a performance marketing and outbound growth specialist helping e-commerce and service businesses turn ad spend into measurable sales.",
+    "Faizan Khokhar is a performance marketing and outbound growth specialist: paid ads, cold email and LinkedIn outreach that turn into measurable sales and qualified B2B leads.",
   alternates: {
     canonical: "/about/",
   },
@@ -232,6 +234,58 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Career so far (from src/data/experience.ts) */}
+      {timelineEntries.length > 0 ? (
+        <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-24">
+          <div className="container-site grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
+                Career So Far
+              </p>
+              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#101828]">
+                Where I&apos;ve done this work.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-[#475467]">
+                In-house roles and freelance work since 2020, across paid ads,
+                outbound and e-commerce.
+              </p>
+              <Link
+                href="/experience/"
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0E8F81] underline-offset-4 hover:text-[#101828] hover:underline"
+              >
+                See the full career timeline
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <ol className="space-y-4 lg:col-span-8">
+              {timelineEntries.map((entry) => (
+                <li
+                  key={`${entry.role}-${entry.dates}`}
+                  className="flex items-start gap-4 rounded-2xl border border-[#DCE3EB] bg-white p-5"
+                >
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B8EFE6] bg-[#ECFDFA] text-[#0E8F81]">
+                    <Briefcase className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <p className="font-heading text-base font-bold text-[#101828]">
+                        {entry.role}
+                      </p>
+                      <span className="text-xs font-medium text-[#667085]">
+                        {entry.dates}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-sm text-[#475467]">
+                      {entry.organization}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : null}
 
       {/* Guiding Principles */}
       <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">

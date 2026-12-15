@@ -2,9 +2,9 @@ export const siteConfig = {
   name: "Faizan Khokhar",
   title: "Performance Marketing & Outbound Growth Specialist",
   supportingFocus:
-    "Paid Ads · Conversion Tracking · GA4 & GTM · Marketing Automation",
+    "Paid Ads · Cold Email · LinkedIn Outreach · Conversion Tracking · Automation",
   tagline:
-    "I set up the tracking, campaigns and automation that turn paid traffic into measurable sales — for e-commerce and service businesses worldwide.",
+    "I run the paid ads, cold email and LinkedIn outreach that bring in customers, and set up the tracking that shows what's working, for e-commerce, B2B and service businesses worldwide.",
   domain: "faizankhokhar.com",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.faizankhokhar.com",
   location: "Pakistan",
@@ -53,7 +53,7 @@ export const siteConfig = {
 } as const;
 
 export const approvedAboutPositioning =
-  "I’m Faizan Khokhar, a performance marketing and outbound growth specialist with 6+ years of experience. I help e-commerce and service businesses stop guessing where their ad spend goes: I set up clean conversion tracking (GA4, GTM, Meta CAPI), run and optimise paid campaigns, and connect the website, CRM and automations behind them, so every lead and sale can be traced back to what produced it."
+  "I’m Faizan Khokhar, a performance marketing and outbound growth specialist with 6+ years of experience. I help businesses win customers two ways: paid ads on Meta, Google and TikTok, backed by clean conversion tracking (GA4, GTM, Meta CAPI), and outbound systems built on cold email and LinkedIn outreach that fill a B2B sales pipeline with qualified leads."
 
 /**
  * Date shown to search engines as "last modified" in the sitemap.

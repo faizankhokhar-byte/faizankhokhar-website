@@ -26,7 +26,7 @@ import { caseStudies } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: `${siteConfig.name} | ${siteConfig.title}`,
   description:
-    "Performance marketing and outbound growth specialist. I set up GA4, GTM, Meta CAPI, paid campaigns and automation so e-commerce and service businesses can see exactly which ad spend drives sales.",
+    "Performance marketing and outbound growth specialist. Paid ads on Meta and Google, cold email and LinkedIn outreach, and the GA4, GTM and Meta CAPI tracking that shows which spend drives sales and leads.",
   alternates: {
     canonical: "/",
   },
@@ -98,9 +98,10 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#475467]">
-                I set up the tracking, campaigns and automation that turn paid
-                traffic into measurable sales, for e-commerce and service
-                businesses worldwide.
+                I run paid ads, cold email and LinkedIn outreach that bring in
+                sales and qualified leads, with the tracking behind them that
+                shows exactly what&apos;s working. For e-commerce, B2B and
+                service businesses worldwide.
               </p>
 
               <p className="mt-4 flex items-center gap-2 text-sm font-medium text-[#667085]">
@@ -179,6 +180,13 @@ export default function HomePage() {
                 API tracking. Then I run and optimise campaigns on that data,
                 and connect the website, CRM and follow-up automations behind
                 them, so you can see exactly which spend produces revenue.
+              </p>
+              <p>
+                If you sell to other businesses, I also build outbound systems
+                so your pipeline doesn&apos;t depend on ads alone: targeted lead
+                lists, cold email sequences and LinkedIn outreach, run with
+                tools like Apollo, Instantly and Dripify and connected to your
+                CRM.
               </p>
             </div>
           </MotionReveal>
