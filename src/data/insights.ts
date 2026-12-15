@@ -3,8 +3,10 @@
  *
  * Each article is a list of content blocks, rendered by
  * src/app/insights/[slug]/page.tsx. To publish a new article, add it to
- * `insightArticles` with a `publishedAt` date (YYYY-MM-DD). Articles are shown
- * newest first. Keep facts checkable: link official sources in `sources`, and
+ * `insightArticles` with a `publishedAt` date (YYYY-MM-DD). An article appears
+ * on the site from that date (Pakistan time) onwards, so a future date
+ * schedules it: the Insights pages and sitemap re-check every hour, with no
+ * new deploy needed. Articles are shown newest first. Keep facts checkable: link official sources in `sources`, and
  * never invent client results or statistics.
  */
 
@@ -207,7 +209,7 @@ export const insightArticles: InsightArticle[] = [
     slug: "cold-email-deliverability-guide",
     title: "Email Deliverability: How to Keep Cold Emails Out of Spam",
     category: "Outbound & Lead Generation",
-    publishedAt: "2026-12-15",
+    publishedAt: "2026-12-16",
     summary:
       "What Gmail, Yahoo and Outlook now require from senders, and the domain setup, warm-up, list hygiene and writing habits that keep cold email landing in the inbox.",
     seoTitle: "Cold Email Deliverability Guide: SPF, DKIM, DMARC | Faizan Khokhar",
@@ -342,14 +344,14 @@ export const insightArticles: InsightArticle[] = [
   },
   {
     slug: "linkedin-outreach-that-gets-replies",
-    title: "LinkedIn Outreach That Gets Replies, Without Risking Your Account",
+    title: "LinkedIn Outreach That Gets Replies: A Practical Guide",
     category: "Outbound & Lead Generation",
-    publishedAt: "2026-12-15",
+    publishedAt: "2026-12-17",
     summary:
-      "How to prepare your profile, choose the right people, write connection requests and follow-ups that start real conversations, and stay inside LinkedIn's limits and rules.",
-    seoTitle: "LinkedIn Outreach Guide: Messages, Limits & Rules | Faizan Khokhar",
+      "How to prepare your profile, choose the right people, write connection requests and follow-ups that start real conversations, stay within LinkedIn's limits, and use automation tools like Dripify carefully.",
+    seoTitle: "LinkedIn Outreach Guide: Targeting, Messages & Limits | Faizan Khokhar",
     seoDescription:
-      "A practical LinkedIn outreach guide: profile set-up, targeting with Sales Navigator, connection requests, follow-up messages, weekly invitation limits and LinkedIn's automation rules.",
+      "LinkedIn outreach guide: profile set-up, Sales Navigator targeting, connection requests, follow-ups, invitation limits and using automation carefully.",
     relatedServiceSlugs: ["linkedin-outreach", "lead-generation"],
     body: [
       {
@@ -421,14 +423,29 @@ export const insightArticles: InsightArticle[] = [
           "If there is no reply after one or two follow-ups, stop. Engaging with their posts keeps you visible without being pushy.",
         ],
       },
-      { type: "h2", text: "A word on automation" },
+      { type: "h2", text: "Using automation tools carefully" },
       {
         type: "p",
-        text: "Many tools promise to send connection requests and message sequences for you. Before using one, know the rules: LinkedIn's User Agreement prohibits using bots or other unauthorised automated methods to add contacts or send messages, and LinkedIn's help centre says it does not permit third-party software that automates activity on its website. Accounts caught using such tools can be restricted, and repeated restrictions can become permanent.",
+        text: "Tools like Dripify can take the repetitive work off your hands: sending connection requests on a schedule, following up with people who accept, and stopping the sequence when someone replies. I use Dripify in my own LinkedIn campaigns. Automation does not change what makes outreach work, though. It repeats whatever you set up, so a weak list or a pushy message simply fails faster.",
       },
       {
         type: "p",
-        text: "My recommendation is to use software for the parts LinkedIn is not concerned about, such as research, list building, enrichment and keeping track of conversations in a CRM, and to keep the actual sending in human hands, at a pace you could manage manually. It is slower on paper, but an account that stays healthy for years is worth far more than a few weeks of extra volume.",
+        text: "LinkedIn watches for activity that looks automated and can restrict accounts that behave like bots, so set up any tool to act like a careful person rather than a machine:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Start slowly, especially with a newer account or a new campaign, and raise daily volumes gradually while staying well under the weekly invitation limit.",
+          "Send during working hours, at a human pace, with gaps between actions.",
+          "Write for a narrow audience. Use variables for names and companies, but make the note read as if it was written for that group.",
+          "Make sure the sequence stops the moment someone replies, and answer every reply yourself.",
+          "Watch your acceptance rate and any warnings from LinkedIn. If acceptance drops or a warning appears, pause the campaign and fix the targeting or the message before you restart.",
+          "Run one tool per LinkedIn account, not several at once.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Set up this way, automation saves hours every week without turning your outreach into spam. The conversations that follow are still yours to have.",
       },
       { type: "h2", text: "Step 6: Measure what matters" },
       {
@@ -447,8 +464,8 @@ export const insightArticles: InsightArticle[] = [
     ],
     sources: [
       {
-        label: "LinkedIn Help: Prohibited software and extensions",
-        url: "https://www.linkedin.com/help/linkedin/answer/a1341387",
+        label: "LinkedIn Help: Invitation limit reached",
+        url: "https://www.linkedin.com/help/billing/answer/a550555",
       },
       {
         label: "LinkedIn Help: Automated activity on LinkedIn",
@@ -460,7 +477,7 @@ export const insightArticles: InsightArticle[] = [
     slug: "b2b-lead-generation-system",
     title: "Lead Generation That Doesn't Depend on Luck: Building a Predictable Pipeline",
     category: "Outbound & Lead Generation",
-    publishedAt: "2026-12-15",
+    publishedAt: "2026-12-18",
     summary:
       "A practical framework for building a lead generation system: who you target, what you offer, which channels to use, how fast you follow up, and how to measure cost per qualified lead.",
     seoTitle: "Lead Generation System: A Practical Framework | Faizan Khokhar",
@@ -578,12 +595,33 @@ export const insightArticles: InsightArticle[] = [
 ];
 
 /** Published articles, newest first. */
-export const publishedInsights: InsightArticle[] = [...insightArticles].sort((a, b) =>
-  b.publishedAt.localeCompare(a.publishedAt),
-);
+/** Today's date in Pakistan time, as YYYY-MM-DD. */
+export function todayInPakistan(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Karachi",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
 
-export function getInsightBySlug(slug: string): InsightArticle | undefined {
-  return insightArticles.find((article) => article.slug === slug);
+/** True once the article's publish date (Pakistan time) has arrived. */
+export function isInsightLive(article: InsightArticle, now: Date = new Date()): boolean {
+  return article.publishedAt <= todayInPakistan(now);
+}
+
+/** Articles that are live today, newest first. */
+export function getPublishedInsights(now: Date = new Date()): InsightArticle[] {
+  return insightArticles
+    .filter((article) => isInsightLive(article, now))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+/** A live article by slug; scheduled (future) articles return undefined. */
+export function getInsightBySlug(slug: string, now: Date = new Date()): InsightArticle | undefined {
+  return insightArticles.find(
+    (article) => article.slug === slug && isInsightLive(article, now),
+  );
 }
 
 /** Rough reading time from the article body, at about 220 words per minute. */

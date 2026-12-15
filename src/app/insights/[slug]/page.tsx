@@ -9,7 +9,7 @@ import { ServiceCard } from "@/components/ServiceCard";
 import {
   formatInsightDate,
   getInsightBySlug,
-  publishedInsights,
+  getPublishedInsights,
   readingTimeMinutes,
   type InsightBlock,
 } from "@/data/insights";
@@ -21,8 +21,12 @@ interface InsightDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Re-check every hour: a scheduled article returns 404 until its publish
+// date (Pakistan time), then appears without a new deploy.
+export const revalidate = 3600;
+
 export function generateStaticParams() {
-  return publishedInsights.map((article) => ({ slug: article.slug }));
+  return getPublishedInsights().map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({
@@ -123,7 +127,7 @@ export default async function InsightDetailPage({
     .map((serviceSlug) => getServiceBySlug(serviceSlug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
-  const moreArticles = publishedInsights
+  const moreArticles = getPublishedInsights()
     .filter((other) => other.slug !== article.slug)
     .slice(0, 3);
 

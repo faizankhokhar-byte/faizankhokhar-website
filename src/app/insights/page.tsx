@@ -5,11 +5,14 @@ import { InsightsFilter } from "@/components/InsightsFilter";
 import { CtaBanner } from "@/components/CtaBanner";
 import {
   formatInsightDate,
+  getPublishedInsights,
   insightCategories,
-  publishedInsights,
   readingTimeMinutes,
 } from "@/data/insights";
 import { insightsPublished, siteConfig } from "@/lib/site-config";
+
+// Re-check every hour so scheduled articles appear on their publish date.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Insights on Paid Ads, Tracking & Outbound | Faizan Khokhar",
@@ -22,6 +25,7 @@ export const metadata: Metadata = {
 
 export default function InsightsPage() {
   // Hidden unless the Insights section is switched on in site-config.
+  const publishedInsights = getPublishedInsights();
   if (!insightsPublished || publishedInsights.length === 0) notFound();
 
   const cards = publishedInsights.map((article) => ({

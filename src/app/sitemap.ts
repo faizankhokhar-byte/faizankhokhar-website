@@ -6,7 +6,10 @@ import {
 } from "@/lib/site-config";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/portfolio";
-import { publishedInsights } from "@/data/insights";
+import { getPublishedInsights } from "@/data/insights";
+
+// Re-check every hour so scheduled articles join the sitemap on their date.
+export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
@@ -45,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  const insightRoutes = (insightsPublished ? publishedInsights : []).map((article) => ({
+  const insightRoutes = (insightsPublished ? getPublishedInsights() : []).map((article) => ({
     url: `${baseUrl}/insights/${article.slug}/`,
     lastModified: new Date(`${article.updatedAt ?? article.publishedAt}T00:00:00Z`),
     changeFrequency: "monthly" as const,
