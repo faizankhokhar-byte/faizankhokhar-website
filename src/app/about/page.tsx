@@ -141,9 +141,9 @@ export default function AboutPage() {
                   systems where every part supports the broader commercial goal.
                 </p>
                 <p>
-                  I work independently rather than as a layered agency, so you
-                  speak directly with the specialist scoping, building, and
-                  refining your setup.
+                  You work directly with me, the person scoping, building and
+                  refining your setup, with no account managers or hand-offs in
+                  between.
                 </p>
               </div>
 
