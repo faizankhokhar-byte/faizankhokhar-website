@@ -95,6 +95,33 @@ export function profilePageSchema() {
   };
 }
 
+/** Insights article: credits Faizan (the Person entity) as author and publisher. */
+export function articleSchema(article: {
+  slug: string;
+  title: string;
+  summary: string;
+  publishedAt: string;
+  updatedAt?: string;
+}) {
+  const url = `${baseUrl}/insights/${article.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.summary,
+    url,
+    mainEntityOfPage: url,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
+    inLanguage: "en",
+    image: `${baseUrl}${siteConfig.portraitImage}`,
+    author: { "@id": schemaIds.person, "@type": "Person", name: siteConfig.name, url: `${baseUrl}/about/` },
+    publisher: { "@id": schemaIds.person },
+    isPartOf: { "@id": schemaIds.website },
+  };
+}
+
 export function jsonLd(data: object) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
 }

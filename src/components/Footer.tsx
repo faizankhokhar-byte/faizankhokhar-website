@@ -6,11 +6,11 @@ import {
   CalendarCheck,
   Facebook,
   Globe,
-  Instagram,
   Linkedin,
   Mail,
   MessageCircle,
 } from "lucide-react";
+import { XLogo } from "@/components/XLogo";
 import { siteConfig } from "@/lib/site-config";
 import { services } from "@/data/services";
 import { trackEmailClick } from "@/lib/analytics";
@@ -18,7 +18,7 @@ import { trackEmailClick } from "@/lib/analytics";
 const profileIcons = {
   LinkedIn: Linkedin,
   Facebook: Facebook,
-  Instagram: Instagram,
+  X: XLogo,
 } as const;
 
 export function Footer() {

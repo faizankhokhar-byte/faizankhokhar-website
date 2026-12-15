@@ -21,7 +21,7 @@ export const siteConfig = {
       url: "https://www.linkedin.com/in/faizankhokhar/",
     },
     { label: "Facebook", url: "https://www.facebook.com/faizan.khokharr/" },
-    { label: "Instagram", url: "https://www.instagram.com/faizan.khokharr/" },
+    { label: "X", url: "https://x.com/Faizank040" },
   ],
   /** Main portrait, used on the homepage, in link previews and in the structured data. */
   portraitImage: "/images/faizan-khokhar-performance-marketing-specialist.png",
@@ -48,6 +48,7 @@ export const siteConfig = {
     { label: "Services", href: "/services/" },
     { label: "Portfolio", href: "/portfolio/" },
     { label: "Experience", href: "/experience/" },
+    { label: "Insights", href: "/insights/" },
     { label: "Contact", href: "/contact/" },
   ],
 } as const;
@@ -61,5 +62,5 @@ export const approvedAboutPositioning =
  */
 export const siteLastUpdated = "2026-12-15";
 
-/** Set to true once at least two real articles exist in src/data/insights.ts. */
-export const insightsPublished = false;
+/** Shows the Insights section (nav link, pages, sitemap). Articles live in src/data/insights.ts. */
+export const insightsPublished = true;

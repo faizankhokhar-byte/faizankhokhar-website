@@ -6,7 +6,7 @@ import {
 } from "@/lib/site-config";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/portfolio";
-import { insightDrafts } from "@/data/insights";
+import { publishedInsights } from "@/data/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
@@ -45,9 +45,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  const insightRoutes = (insightsPublished ? insightDrafts : []).map((article) => ({
+  const insightRoutes = (insightsPublished ? publishedInsights : []).map((article) => ({
     url: `${baseUrl}/insights/${article.slug}/`,
-    lastModified,
+    lastModified: new Date(`${article.updatedAt ?? article.publishedAt}T00:00:00Z`),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));

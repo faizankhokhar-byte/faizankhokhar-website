@@ -6,10 +6,10 @@ import {
   CheckCircle2,
   Facebook,
   Globe,
-  Instagram,
   Linkedin,
   ArrowRight,
 } from "lucide-react";
+import { XLogo } from "@/components/XLogo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBanner } from "@/components/CtaBanner";
@@ -20,7 +20,7 @@ import { timelineEntries } from "@/data/experience";
 const profileIcons = {
   LinkedIn: Linkedin,
   Facebook: Facebook,
-  Instagram: Instagram,
+  X: XLogo,
 } as const;
 
 export const metadata: Metadata = {
