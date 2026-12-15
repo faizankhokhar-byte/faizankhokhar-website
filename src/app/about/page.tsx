@@ -22,9 +22,9 @@ const profileIcons = {
 } as const;
 
 export const metadata: Metadata = {
-  title: "About Faizan Khokhar | Performance Marketing & Tracking Specialist",
+  title: "About Faizan Khokhar | Performance Marketing & Outbound Growth Specialist",
   description:
-    "Faizan Khokhar is a performance marketing and conversion tracking specialist helping e-commerce and service businesses turn ad spend into measurable sales.",
+    "Faizan Khokhar is a performance marketing and outbound growth specialist helping e-commerce and service businesses turn ad spend into measurable sales.",
   alternates: {
     canonical: "/about/",
   },

@@ -26,7 +26,7 @@ import { caseStudies } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: `${siteConfig.name} | ${siteConfig.title}`,
   description:
-    "Performance marketing and conversion tracking specialist. I set up GA4, GTM, Meta CAPI, paid campaigns and automation so e-commerce and service businesses can see exactly which ad spend drives sales.",
+    "Performance marketing and outbound growth specialist. I set up GA4, GTM, Meta CAPI, paid campaigns and automation so e-commerce and service businesses can see exactly which ad spend drives sales.",
   alternates: {
     canonical: "/",
   },
@@ -142,7 +142,7 @@ export default function HomePage() {
               <div className="relative flex w-full max-w-[340px] items-end justify-center sm:max-w-[400px] lg:max-w-[460px]">
                 <Image
                   src={siteConfig.portraitImage}
-                  alt="Portrait of Faizan Khokhar, Performance Marketing and Tracking Specialist"
+                  alt="Portrait of Faizan Khokhar, Performance Marketing and Outbound Growth Specialist"
                   width={636}
                   height={800}
                   priority

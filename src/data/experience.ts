@@ -71,7 +71,7 @@ export interface TimelineEntry {
  *
  * Example:
  * {
- *   role: "Performance Marketing & Tracking Specialist",
+ *   role: "Performance Marketing & Outbound Growth Specialist",
  *   organization: "Independent Practice",
  *   dates: "2022 – Present",
  *   highlights: [
