@@ -179,8 +179,8 @@ export default function AboutPage() {
                   <Image
                     src="/images/faizan-khokhar-about.png"
                     alt="Faizan Khokhar in a navy blazer, looking to the side"
-                    width={885}
-                    height={1282}
+                    width={900}
+                    height={1304}
                     priority
                     sizes="(max-width: 1024px) 340px, 380px"
                     className="block h-auto w-full max-w-[340px] select-none sm:max-w-[360px]"
