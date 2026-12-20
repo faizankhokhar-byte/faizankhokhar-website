@@ -178,9 +178,9 @@ export default function AboutPage() {
                 <div className="flex justify-center px-4">
                   <Image
                     src="/images/faizan-khokhar-about.png"
-                    alt="Portrait of Faizan Khokhar smiling with arms folded"
-                    width={592}
-                    height={860}
+                    alt="Faizan Khokhar in a navy blazer, looking to the side"
+                    width={885}
+                    height={1282}
                     priority
                     sizes="(max-width: 1024px) 340px, 380px"
                     className="block h-auto w-full max-w-[340px] select-none sm:max-w-[360px]"

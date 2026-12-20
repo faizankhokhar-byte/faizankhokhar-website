@@ -144,8 +144,8 @@ export default function HomePage() {
                 <Image
                   src={siteConfig.portraitImage}
                   alt="Portrait of Faizan Khokhar, Performance Marketing and Outbound Growth Specialist"
-                  width={636}
-                  height={800}
+                  width={735}
+                  height={945}
                   priority
                   sizes="(max-width: 640px) 340px, (max-width: 1024px) 400px, 460px"
                   className="block h-auto w-full select-none"
@@ -401,9 +401,9 @@ export default function HomePage() {
               <div className="w-full max-w-[360px] border-b border-[#DCE3EB] sm:max-w-[400px] lg:max-w-[440px]">
                 <Image
                   src="/images/faizan-khokhar-portrait.png"
-                  alt="Side-angle portrait of Faizan Khokhar looking toward the About section"
-                  width={529}
-                  height={484}
+                  alt="Faizan Khokhar, Performance Marketing and Outbound Growth Specialist, in a navy blazer"
+                  width={682}
+                  height={626}
                   sizes="(max-width: 640px) 360px, (max-width: 1024px) 400px, 440px"
                   className="block h-auto w-full select-none"
                 />
