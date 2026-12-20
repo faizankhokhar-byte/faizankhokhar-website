@@ -8,8 +8,44 @@ import {
   Globe,
   Layers,
   Linkedin,
+  Mail,
+  MapPin,
+  Megaphone,
   TrendingUp,
 } from "lucide-react";
+
+const aboutGlance = [
+  {
+    label: "Experience",
+    icon: TrendingUp,
+    title: "6+ years",
+    detail: "in performance marketing",
+  },
+  {
+    label: "Paid ads",
+    icon: Megaphone,
+    title: "Paid ads",
+    detail: "Meta, Google and TikTok",
+  },
+  {
+    label: "Outbound",
+    icon: Mail,
+    title: "Cold email and LinkedIn outreach",
+    detail: "Apollo, Instantly, Dripify",
+  },
+  {
+    label: "Tracking",
+    icon: Cpu,
+    title: "Conversion tracking",
+    detail: "GA4, GTM and Meta CAPI",
+  },
+  {
+    label: "Location",
+    icon: MapPin,
+    title: "Based in Pakistan",
+    detail: "working with clients worldwide",
+  },
+];
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBanner } from "@/components/CtaBanner";
 import { MotionReveal } from "@/components/MotionReveal";
@@ -397,16 +433,25 @@ export default function HomePage() {
       <section className="overflow-hidden border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
         <div className="container-site">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="order-2 flex items-center justify-center lg:order-1 lg:col-span-5 lg:justify-start">
-              <div className="w-full max-w-[360px] border-b border-[#DCE3EB] sm:max-w-[400px] lg:max-w-[440px]">
-                <Image
-                  src="/images/faizan-khokhar-portrait.png"
-                  alt="Faizan Khokhar, Performance Marketing and Outbound Growth Specialist, in a navy blazer"
-                  width={682}
-                  height={626}
-                  sizes="(max-width: 640px) 360px, (max-width: 1024px) 400px, 440px"
-                  className="block h-auto w-full select-none"
-                />
+            <div className="order-2 lg:order-1 lg:col-span-5">
+              <div className="mx-auto w-full max-w-[440px] rounded-2xl border border-[#DCE3EB] bg-white p-7 shadow-sm lg:mx-0">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
+                  At a glance
+                </p>
+                <dl className="mt-5 divide-y divide-[#DCE3EB]">
+                  {aboutGlance.map((item) => (
+                    <div key={item.label} className="flex gap-4 py-3.5 first:pt-0 last:pb-0">
+                      <dt className="flex w-9 shrink-0 justify-center pt-0.5">
+                        <item.icon aria-hidden="true" className="h-5 w-5 text-[#0E8F81]" />
+                        <span className="sr-only">{item.label}</span>
+                      </dt>
+                      <dd className="text-sm leading-relaxed text-[#344054]">
+                        <span className="block font-semibold text-[#101828]">{item.title}</span>
+                        {item.detail}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
 
