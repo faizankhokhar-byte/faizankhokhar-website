@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   Briefcase,
@@ -172,21 +171,9 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Executive Portrait + Profile Details */}
+            {/* Profile Details */}
             <div className="lg:col-span-5">
               <div className="mx-auto max-w-[420px] lg:ml-auto">
-                <div className="flex justify-center px-4">
-                  <Image
-                    src="/images/faizan-khokhar-about.png"
-                    alt="Faizan Khokhar in a navy blazer, looking to the side"
-                    width={1300}
-                    height={1884}
-                    priority
-                    quality={90}
-                    sizes="(max-width: 1024px) 340px, 380px"
-                    className="block h-auto w-full max-w-[340px] select-none sm:max-w-[360px]"
-                  />
-                </div>
                 <div className="space-y-4 rounded-2xl border border-[#DCE3EB] bg-white p-6 shadow-xs">
                   <div>
                     <p className="font-heading text-lg font-bold text-[#101828]">
