@@ -594,6 +594,176 @@ export const insightArticles: InsightArticle[] = [
       },
     ],
   },
+  {
+    slug: "meta-google-tiktok-ads-guide",
+    title: "How I'd Plan Paid Ads on Meta, Google and TikTok",
+    category: "Paid Ads & Tracking",
+    publishedAt: "2026-12-22",
+    summary: "Before spending more on Meta, Google or TikTok ads, this is the groundwork I'd do: the numbers to work out first, the tracking to check, a simple account structure, creative testing, giving campaigns time to learn, and judging it all on real sales.",
+    seoTitle: "Meta, Google & TikTok Ads: How I Plan Campaigns | Faizan Khokhar",
+    seoDescription: "How I'd plan paid ads on Meta, Google and TikTok: break-even numbers, tracking checks, simple account structure, learning phases, creative and budgets.",
+    relatedServiceSlugs: ["performance-marketing", "marketing-technology"],
+    body: [
+      {
+        type: "p",
+        text: "When paid ads aren't working, people usually blame the targeting or the creative. Quite often the problem started before the first ad went live. Nobody worked out what a customer is worth, the tracking wasn't checked, and the budget got split across more campaigns than it could support.",
+      },
+      {
+        type: "p",
+        text: "This is how I'd plan paid ads on Meta, Google and TikTok, roughly in the order I'd do it. The three platforms work differently, but the groundwork is the same.",
+      },
+      { type: "h2", text: "Work out what you can afford to pay for a customer" },
+      {
+        type: "p",
+        text: "Before I touch an ad account, I want a few numbers: what an average order is worth (or what a new client is worth), your margin, and how many leads usually turn into customers. From those you can work out a break-even cost per sale. That's the most you can pay for a customer before the ads start losing you money.",
+      },
+      {
+        type: "p",
+        text: "Without that number, a report can be read any way you like. With it, you can say plainly whether a campaign is making money or not.",
+      },
+      {
+        type: "tip",
+        title: "Break-even maths, with made-up numbers",
+        text: "Say a product sells for $60, and after product cost, shipping and fees you keep $24. You can pay up to $24 in ad spend for that sale and break even, so your break-even ROAS is 60 ÷ 24 = 2.5. Below that you lose money on the first order, and you'd need repeat purchases to make it worthwhile.",
+      },
+      { type: "h2", text: "Check the tracking before you spend" },
+      {
+        type: "p",
+        text: "Meta, Google and TikTok all optimise towards the conversions you report to them. If the Pixel fires twice on every purchase, or a page view gets counted as a lead, the algorithm will happily go and find you more of the wrong thing.",
+      },
+      {
+        type: "p",
+        text: "So I'd make sure purchases or qualified leads are recorded correctly on each platform, with a value wherever money is involved, before any budget goes up. Server-side tracking, such as Meta's Conversions API, TikTok's Events API or Google's enhanced conversions, makes that data more complete. I've written a separate guide on setting up the Conversions API if you want the detail.",
+      },
+      { type: "h2", text: "Pick the platform by what people are doing there" },
+      {
+        type: "p",
+        text: "The three platforms catch people at different moments, so I wouldn't split the budget evenly between them.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Google Search reaches people who are already looking for what you sell. For services and products people actively search for, it's usually where I'd start, because the intent is already there.",
+          "Performance Max runs across Search, YouTube, Display, Discover, Gmail and Maps from one campaign. It can suit e-commerce with a good product feed, but I'd run it next to Search, not instead of it. Exact match keywords in a Search campaign get priority over it.",
+          "Meta (Facebook and Instagram) is where you create demand. People aren't searching for you there, so the ad has to stop them scrolling and make the offer clear very quickly.",
+          "TikTok is similar, but the ads need to look and sound like TikTok. I'd usually start with Spark Ads, which turn your own organic posts (or creators' posts, with their permission) into ads and keep the likes, comments and follows on the original post.",
+        ],
+      },
+      {
+        type: "p",
+        text: "With a small budget, I'd pick one platform and do it properly before adding a second.",
+      },
+      { type: "h2", text: "Keep the account structure simple" },
+      {
+        type: "p",
+        text: "Each platform needs a steady flow of conversions to learn who to show your ads to. Meta's own guidance is that an ad set's learning period settles after a minimum of about 50 optimisation events over seven days. Split a modest budget across eight ad sets and none of them gets there.",
+      },
+      {
+        type: "p",
+        text: "That's why I'd start with fewer campaigns and fewer ad sets, each with a clear job:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Prospecting, for people who don't know you yet.",
+          "Retargeting, for people who visited, added to cart or engaged, with a different message (more on that below).",
+          "On Google, Search campaigns split by intent: your brand name, your products or services, and competitor terms if you want them, so the budgets and results don't blur together.",
+          "Lead generation and sales kept in separate campaigns if you run both, because they optimise for different things.",
+        ],
+      },
+      { type: "h2", text: "Keep targeting broad and let the creative do the work" },
+      {
+        type: "p",
+        text: "Targeting on Meta has changed a lot. With Advantage+ audience, the interests and audiences you add are treated as suggestions, and Meta will show your ads to other people when it expects better results. You can still set hard limits on location, minimum age, language and excluded custom audiences.",
+      },
+      {
+        type: "p",
+        text: "In practice the creative now does much of the targeting. A video that speaks directly to busy parents tends to find busy parents. So instead of testing ten interest groups, I'd test different angles: the problem you solve, a product demo, a common objection answered, a clear offer.",
+      },
+      {
+        type: "p",
+        text: "Test one thing at a time, give each test enough spend to mean something, and keep the winners running instead of replacing them every week.",
+      },
+      { type: "h2", text: "Leave it alone while it learns" },
+      {
+        type: "p",
+        text: "Every platform has a learning period after launch or after a big change, and results jump around during it. The details differ:",
+      },
+      {
+        type: "ul",
+        items: [
+          "On Meta, significant edits to an ad set can send it back into learning. If you need to make several changes, Meta suggests making them all at once so the ad set only goes through one learning period.",
+          "On Google, Smart Bidding shows a Learning status for up to seven days after structural changes, such as a new bid strategy or new conversion goals. Google says budget and target changes don't trigger it, though results can take a conversion cycle or two to settle after a new target.",
+          "On TikTok, a daily budget has to be more than $50 at campaign level and more than $20 per ad group. TikTok suggests raising a budget by no more than 40% at a time during learning (30% once it's out), and not changing it more often than every two days.",
+        ],
+      },
+      {
+        type: "p",
+        text: "I'd set a review day each week, look at the numbers then, and leave things alone in between unless something is clearly broken.",
+      },
+      { type: "h2", text: "Give retargeting its own message" },
+      {
+        type: "p",
+        text: "A lot of retargeting is just the same ad shown again to people who have already scrolled past it. I'd use it to answer the reason they didn't buy: delivery times, returns, price, proof that it works, or a reminder of what's still in their basket.",
+      },
+      {
+        type: "p",
+        text: "Keep the windows short for warm groups like cart abandoners, and exclude recent buyers so you're not paying to show ads to your own customers.",
+      },
+      { type: "h2", text: "Judge it on business numbers" },
+      {
+        type: "p",
+        text: "Clicks, impressions and click-through rate help you work out why an ad is or isn't working, but they don't pay the bills. Each week I'd look at:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Cost per purchase or cost per qualified lead, compared with your break-even number.",
+          "Revenue and ROAS reported by each platform, checked against what your store or CRM actually shows.",
+          "Lead quality, from whoever follows the leads up.",
+          "Which creative angles are still working and which are wearing out.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The platforms' numbers will never match your own records exactly, and each one gives itself credit in its own way. What matters is the trend, and whether more spend brings in more real customers.",
+      },
+      { type: "h2", text: "Mistakes I'd fix first" },
+      {
+        type: "ul",
+        items: [
+          "Optimising for clicks or traffic when what you actually want is sales or leads.",
+          "Boosting posts instead of running campaigns with a proper conversion goal.",
+          "Too many ad sets for the budget, so none of them gets out of learning.",
+          "Changing budgets, audiences and ads every day, then blaming the platform for unstable results.",
+          "Sending ad traffic to the homepage instead of a page that matches the ad.",
+          "Running Google Search on broad match without anyone checking the search terms report.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you'd like me to look over your Meta, Google or TikTok ads before you spend more, get in touch.",
+      },
+    ],
+    sources: [
+      {
+        label: "Meta for Developers: Understanding and optimizing your ad campaign",
+        url: "https://developers.meta.com/vr/resources/optimize-ad-campaign/",
+      },
+      {
+        label: "Meta: Advantage+ audience",
+        url: "https://www.facebook.com/business/ads/meta-advantage-plus/audience",
+      },
+      {
+        label: "Google Ads Help: About Smart Bidding learning",
+        url: "https://support.google.com/google-ads/answer/13020501",
+      },
+      {
+        label: "TikTok Ads Manager: About budgets",
+        url: "https://ads.tiktok.com/help/article/budget?lang=en",
+      },
+    ],
+  },
 ];
 
 /** Today's date in Pakistan time, as YYYY-MM-DD. */
