@@ -60,7 +60,7 @@ export const approvedAboutPositioning =
  * Date shown to search engines as "last modified" in the sitemap.
  * Change it whenever you edit page content (format YYYY-MM-DD).
  */
-export const siteLastUpdated = "2026-12-20";
+export const siteLastUpdated = "2026-12-23";
 
 /** Shows the Insights section (nav link, pages, sitemap). Articles live in src/data/insights.ts. */
 export const insightsPublished = true;

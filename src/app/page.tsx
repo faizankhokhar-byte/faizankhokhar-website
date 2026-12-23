@@ -180,8 +180,8 @@ export default function HomePage() {
                 <Image
                   src={siteConfig.portraitImage}
                   alt="Portrait of Faizan Khokhar, Performance Marketing and Outbound Growth Specialist"
-                  width={735}
-                  height={945}
+                  width={740}
+                  height={1020}
                   priority
                   sizes="(max-width: 640px) 340px, (max-width: 1024px) 400px, 460px"
                   className="block h-auto w-full select-none"
