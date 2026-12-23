@@ -594,6 +594,142 @@ export const insightArticles: InsightArticle[] = [
       },
     ],
   },
+  {
+    slug: "lead-follow-up-automation",
+    title: "How I'd Automate Lead Follow-Up So Nothing Slips Through",
+    category: "Websites & Automation",
+    publishedAt: "2026-12-24",
+    summary: "How I'd get every enquiry from your website forms and lead ads into one CRM, send it to the right person, reply straight away and make sure someone actually follows up, without the whole thing breaking quietly.",
+    seoTitle: "Lead Follow-Up Automation: Forms and Lead Ads to CRM | Faizan Khokhar",
+    seoDescription: "How to automate lead handling: send website forms and Meta and Google lead ads to one CRM, route each lead, reply fast, alert your team and catch errors.",
+    relatedServiceSlugs: ["automation", "lead-generation", "marketing-technology"],
+    body: [
+      {
+        type: "p",
+        text: "For a lot of businesses, the leads are there. What goes wrong is what happens after someone fills in the form. Enquiries arrive from the website, Meta lead ads, Google lead forms, email and WhatsApp, and they end up in five different places. Someone copies them into a spreadsheet when they get a minute. Some get a reply the same day, some a few days later, and a few never get one.",
+      },
+      {
+        type: "p",
+        text: "Automation is good at fixing the dull part of this: getting every lead into one place, in front of the right person, with a reminder if nobody acts. It won't fix a weak offer or a slow sales process. It does stop leads you've already paid for from going cold in an inbox. This is how I'd set it up.",
+      },
+      { type: "h2", text: "Write down what happens now" },
+      {
+        type: "p",
+        text: "Before I open any tool, I'd map the current process on paper. Every place a lead can come from, what happens to it next, who touches it and where it ends up. Include the awkward cases too: duplicates, spam, someone who enquires twice, a lead from outside the area you serve.",
+      },
+      {
+        type: "p",
+        text: "This step often shows that part of the problem is the process rather than the software. If nobody has agreed who replies to website leads, automating the hand-off just moves the confusion along faster. I'd fix the process first and automate it second.",
+      },
+      { type: "h2", text: "Get every lead into one place" },
+      {
+        type: "p",
+        text: "Pick one home for your leads. A CRM is best, even a simple one. A well-organised Google Sheet can work for a very small team, as long as it's the only place leads live. Then connect each source to it:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Website forms. Most form tools and website builders can send each submission straight to a CRM or a webhook, so nobody has to forward emails around.",
+          "Meta lead ads. Meta can pass each new lead on through a webhook as it comes in (it says these updates can take up to a few minutes), and plenty of CRMs and connector tools use this. Leads also sit in Leads Center in Meta Business Suite, but I wouldn't rely on someone remembering to check it.",
+          "Google Ads lead forms. As well as CSV downloads, Google offers a webhook, a Zapier integration and its API. Google says these leads expire after 60 days, so if you're still downloading files by hand, do it often. Better still, connect it once and stop worrying about it.",
+          "Phone calls, WhatsApp and email enquiries. These are harder to automate fully, so I'd give the team a quick way to log them, such as a short internal form that drops into the same CRM.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Whatever the source, bring the useful details across, not just the name and email. The answers to your form questions, the campaign or ad the lead came from and the UTM parameters on the link tell you who's worth calling first and which marketing is actually working.",
+      },
+      { type: "h2", text: "Decide who gets which lead" },
+      {
+        type: "p",
+        text: "Routing rules should be simple enough that anyone on the team could explain them. The usual ones are by service, by location, by size of the deal, or taking turns between salespeople. I'd write the rules down in plain language before building anything.",
+      },
+      {
+        type: "p",
+        text: "Then add a fallback. A lead that doesn't match any rule should go to a named person, not into a folder nobody checks.",
+      },
+      { type: "h2", text: "Reply straight away, then get a human involved" },
+      {
+        type: "p",
+        text: "The first reply can be automatic: a short message confirming you've got their request and saying what happens next. I'd keep it plain, send it from a real person's name, and include a booking link for anyone who's ready to talk now.",
+      },
+      {
+        type: "p",
+        text: "The more important part comes after that. Create a task for whoever owns the lead and alert them where they actually look, whether that's email, Slack or their phone. If the lead is still untouched after a set time, remind them or pass it to someone else. Pick a time limit that fits your business and stick to it.",
+      },
+      {
+        type: "p",
+        text: "I wouldn't automate the whole conversation. The automatic part buys you time and makes sure nothing is forgotten, but the real reply should come from someone who has read the enquiry.",
+      },
+      {
+        type: "tip",
+        title: "Test it with a fake lead",
+        text: "Before switching anything on, send a test lead through every source with obviously fake details, like 'Test lead, please ignore'. Check it arrives once, with every field in the right place, reaches the right person and sets off the right alerts. Then delete the test records so they don't end up in your reports.",
+      },
+      { type: "h2", text: "Use the tools you already have first" },
+      {
+        type: "p",
+        text: "Many CRMs have built-in workflows that can handle routing, tasks and reminders, so I'd check what yours can do before adding anything new. When two apps don't talk to each other, a connector tool like Zapier or Make fills the gap.",
+      },
+      {
+        type: "p",
+        text: "One thing worth knowing about Zapier: most of its triggers work by polling, which means Zapier checks the app for new data on a schedule. How often depends on your plan. It's every 15 minutes on Free, every 2 minutes on Professional and every minute on Team and Enterprise. Instant triggers, which use webhooks, don't have that wait. If a fast reply matters, I'd use an instant trigger wherever the app offers one.",
+      },
+      {
+        type: "p",
+        text: "I'd also avoid one giant workflow that does everything. A few small ones, each with a clear name and one job, are far easier to fix when something changes. And remember that lead details are personal data, so only send each tool the fields it needs, and connect apps using accounts the business owns rather than someone's personal login.",
+      },
+      { type: "h2", text: "Expect things to break, and notice when they do" },
+      {
+        type: "p",
+        text: "Automations tend to fail quietly. Someone renames a form field, a password changes or an app connection expires, and leads stop arriving without anyone noticing for a week.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Send error notifications to someone who will actually read them.",
+          "Look through the run history every week for the first month or so after launch.",
+          "Compare counts regularly: leads in the ad platform against leads in the CRM. If the numbers don't match, something is leaking.",
+          "Know your tool's limits. Zapier, for example, says it will turn off a Zap that has run more than 20 times in the past seven days and errored 95% of the time. That's sensible, but it means a broken Zap can go completely silent.",
+          "Keep a short note for each automation: what starts it, what it does and who looks after it.",
+        ],
+      },
+      { type: "h2", text: "Mistakes I'd watch for" },
+      {
+        type: "ul",
+        items: [
+          "Automating a process nobody has agreed on.",
+          "Sending every lead to a shared inbox, where everyone assumes someone else will reply.",
+          "No fallback rule, so unusual leads go nowhere.",
+          "Automatic replies that sound like a robot or promise something the team can't deliver.",
+          "Copying only the name and email, and losing the form answers and the lead source.",
+          "Nobody checking for errors until a salesperson asks why it's gone quiet.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If your leads are spread across inboxes, spreadsheets and ad accounts and you'd like them handled properly, get in touch and I'll take a look.",
+      },
+    ],
+    sources: [
+      {
+        label: "Meta for Developers: Retrieving lead ads leads",
+        url: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/retrieving",
+      },
+      {
+        label: "Google Ads Help: Download leads",
+        url: "https://support.google.com/google-ads/answer/10089020",
+      },
+      {
+        label: "Zapier: How Zap triggers work",
+        url: "https://help.zapier.com/hc/en-us/articles/8496244568589",
+      },
+      {
+        label: "Zapier: Zap is not running",
+        url: "https://help.zapier.com/hc/en-us/articles/8496216132621",
+      },
+    ],
+  },
 ];
 
 /** Today's date in Pakistan time, as YYYY-MM-DD. */
