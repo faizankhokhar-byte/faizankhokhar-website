@@ -79,17 +79,13 @@ export default function ServicesOverviewPage() {
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div className="max-w-2xl">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#B8EFE6] bg-[#ECFDFA] text-[#0E8F81]">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B8EFE6] bg-[#ECFDFA] text-[#0E8F81]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-                      {pillarServices.length}{" "}
-                      {pillarServices.length === 1 ? "Service" : "Services"}
-                    </span>
+                    <h2 className="font-heading text-3xl font-bold tracking-tight text-[#101828]">
+                      {pillar.title}
+                    </h2>
                   </div>
-                  <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#101828]">
-                    {pillar.title}
-                  </h2>
                   <p className="mt-3 text-base text-[#667085]">
                     {pillar.shortDescription}
                   </p>
