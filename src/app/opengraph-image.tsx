@@ -7,10 +7,25 @@ export const alt = `${siteConfig.name} | ${siteConfig.title}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// Link-preview card (WhatsApp, LinkedIn, Facebook, X). Uses the site's own
+// fonts so headings render properly bold; the default fallback font has no
+// bold weight. Fonts are bundled (SIL OFL) because Google Fonts can't be
+// fetched at build time everywhere.
+const fontDir = path.join(process.cwd(), "src", "assets", "og-fonts");
+
+// Brighter shades of the brand teal (#16B8A6), so small text stays readable
+// on the dark background and its teal glow.
+const tealLight = "#5EEAD4";
+const textSoft = "#E2E8F0";
+const textShadow = "0 2px 10px rgba(0, 0, 0, 0.45)";
+
 export default async function OpenGraphImage() {
-  const photo = await readFile(
-    path.join(process.cwd(), "public", siteConfig.portraitImage)
-  );
+  const [photo, manrope800, inter500, inter600] = await Promise.all([
+    readFile(path.join(process.cwd(), "public", siteConfig.portraitImage)),
+    readFile(path.join(fontDir, "manrope-latin-800-normal.woff")),
+    readFile(path.join(fontDir, "inter-latin-500-normal.woff")),
+    readFile(path.join(fontDir, "inter-latin-600-normal.woff")),
+  ]);
   const photoSrc = `data:image/png;base64,${photo.toString("base64")}`;
 
   return new ImageResponse(
@@ -22,7 +37,7 @@ export default async function OpenGraphImage() {
           display: "flex",
           background: "#101828",
           color: "white",
-          fontFamily: "sans-serif",
+          fontFamily: "Inter",
           position: "relative",
         }}
       >
@@ -44,37 +59,69 @@ export default async function OpenGraphImage() {
             flexDirection: "column",
             justifyContent: "center",
             padding: "0 0 0 72px",
-            width: 780,
+            width: 790,
           }}
         >
           <div
             style={{
+              display: "flex",
+              alignItems: "center",
               fontSize: 22,
-              letterSpacing: 4,
-              color: "#16B8A6",
-              fontWeight: 700,
+              letterSpacing: 1.2,
+              color: tealLight,
+              fontWeight: 600,
               textTransform: "uppercase",
+              whiteSpace: "nowrap",
+              textShadow,
             }}
           >
+            <div
+              style={{
+                width: 32,
+                height: 3,
+                borderRadius: 2,
+                background: tealLight,
+                marginRight: 14,
+              }}
+            />
             {siteConfig.title}
           </div>
           <div
             style={{
-              fontSize: 68,
+              fontFamily: "Manrope",
+              fontSize: 70,
               fontWeight: 800,
-              lineHeight: 1.08,
-              marginTop: 24,
+              lineHeight: 1.06,
+              letterSpacing: -1.5,
+              marginTop: 26,
+              textShadow,
             }}
           >
             Stop guessing where your ad spend goes.
           </div>
-          <div style={{ fontSize: 26, color: "#CBD5E1", marginTop: 28 }}>
+          <div
+            style={{
+              fontSize: 27,
+              fontWeight: 500,
+              color: textSoft,
+              marginTop: 28,
+              textShadow,
+            }}
+          >
             Paid ads · Cold email · LinkedIn outreach · Tracking
           </div>
           <div
-            style={{ fontSize: 26, fontWeight: 700, marginTop: 44, color: "white" }}
+            style={{
+              display: "flex",
+              fontSize: 25,
+              fontWeight: 600,
+              marginTop: 44,
+              textShadow,
+            }}
           >
-            {`${siteConfig.name} · ${siteConfig.domain}`}
+            <span style={{ color: "white" }}>{siteConfig.name}</span>
+            <span style={{ color: tealLight, margin: "0 12px" }}>·</span>
+            <span style={{ color: tealLight }}>{siteConfig.domain}</span>
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", flex: 1 }}>
@@ -83,6 +130,13 @@ export default async function OpenGraphImage() {
         </div>
       </div>
     ),
-    size
+    {
+      ...size,
+      fonts: [
+        { name: "Manrope", data: manrope800, weight: 800, style: "normal" },
+        { name: "Inter", data: inter500, weight: 500, style: "normal" },
+        { name: "Inter", data: inter600, weight: 600, style: "normal" },
+      ],
+    }
   );
 }
