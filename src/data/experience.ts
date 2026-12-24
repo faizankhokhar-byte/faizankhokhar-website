@@ -16,7 +16,7 @@ export const confirmedOverview = {
   roleTitle: "Performance Marketing & Outbound Growth Specialist",
   location: "Pakistan · Available for international projects",
   summary:
-    "6+ years in digital marketing since 2020: running paid campaigns on Meta, Google and TikTok, building cold email and LinkedIn outbound systems for B2B lead generation, launching and scaling e-commerce stores, and setting up the tracking that ties results back to spend.",
+    "Since 2020 I've run paid campaigns on Meta, Google and TikTok, built cold email and LinkedIn outbound systems for B2B lead generation, launched and scaled e-commerce stores, and set up the tracking that ties results back to spend.",
 };
 
 export const confirmedDomains: ConfirmedCapabilityDomain[] = [

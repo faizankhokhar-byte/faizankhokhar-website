@@ -30,7 +30,7 @@ export default function ExperiencePage() {
                 Experience
               </p>
               <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
-                6+ years connecting marketing, technology, and operations.
+                Connecting marketing, technology and operations.
               </h1>
             </div>
             <p className="mt-1 text-lg lg:col-span-5 lg:mt-0 leading-relaxed text-[#475467]">
