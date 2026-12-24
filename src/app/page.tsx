@@ -236,7 +236,7 @@ export default function HomePage() {
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-                Service Pillars
+                Services
               </p>
               <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#101828] md:text-4xl">
                 Focused expertise across three core areas.
@@ -271,7 +271,8 @@ export default function HomePage() {
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <span className="text-xs font-semibold tracking-wider text-[#667085] uppercase">
-                          Pillar {pillar.code}
+                          {pillarServices.length}{" "}
+                          {pillarServices.length === 1 ? "Service" : "Services"}
                         </span>
                       </div>
 

@@ -1,11 +1,8 @@
 export type ServicePillarId =
-  | "digital-growth"
-  | "technology-automation"
-  | "global-sourcing";
+  "digital-growth" | "technology-automation" | "global-sourcing";
 
 export interface ServicePillar {
   id: ServicePillarId;
-  code: string;
   title: string;
   shortDescription: string;
   serviceSlugs: string[];
@@ -69,7 +66,6 @@ export interface ServiceItem {
 export const servicePillars: ServicePillar[] = [
   {
     id: "digital-growth",
-    code: "A",
     title: "Digital Growth",
     shortDescription:
       "Paid acquisition, email and outbound systems, B2B lead research, social media foundations, and structured LinkedIn outreach built around commercial goals.",
@@ -83,7 +79,6 @@ export const servicePillars: ServicePillar[] = [
   },
   {
     id: "technology-automation",
-    code: "B",
     title: "Technology & Automation",
     shortDescription:
       "Reliable conversion tracking, analytics architecture, conversion-focused websites and storefronts, and practical business workflow automation.",
@@ -91,7 +86,6 @@ export const servicePillars: ServicePillar[] = [
   },
   {
     id: "global-sourcing",
-    code: "C",
     title: "Global Product Sourcing",
     shortDescription:
       "Structured supplier research, quotation comparisons, sample coordination, and procurement support focused on China-based manufacturing.",
@@ -229,7 +223,8 @@ export const services: ServiceItem[] = [
       "Accurate Google Tag Manager, GA4, Google Ads conversion tracking, Meta Pixel & Conversions API setup, and tracking audits so your numbers are dependable.",
     heroIntro:
       "I implement and audit measurement setups across web and e-commerce properties so marketing platforms receive accurate conversion signals and teams can make decisions with confidence.",
-    seoTitle: "Marketing Technology & Analytics (GTM, GA4, CAPI) | Faizan Khokhar",
+    seoTitle:
+      "Marketing Technology & Analytics (GTM, GA4, CAPI) | Faizan Khokhar",
     seoDescription:
       "Google Tag Manager implementation, GA4 configuration, Google Ads conversion tracking, Meta Pixel and Conversions API, custom events, and tracking audits.",
     ctaText: "Improve Your Tracking Setup",
@@ -341,11 +336,7 @@ export const services: ServiceItem[] = [
       ],
       relatedPortfolioSlug: "marketing-tracking-automation-implementation",
     },
-    relatedServices: [
-      "performance-marketing",
-      "web-development",
-      "automation",
-    ],
+    relatedServices: ["performance-marketing", "web-development", "automation"],
   },
   {
     slug: "email-marketing",
@@ -357,7 +348,8 @@ export const services: ServiceItem[] = [
       "Lifecycle email flows in Klaviyo and structured B2B outbound systems in Instantly, supported by clean segmentation, deliverability practices, and ongoing monitoring.",
     heroIntro:
       "I build both customer-retention email ecosystems and structured B2B outbound campaigns, focusing on inbox placement, relevant segmentation, and messaging that respects the recipient.",
-    seoTitle: "Email Marketing & Outbound Systems (Klaviyo & Instantly) | Faizan Khokhar",
+    seoTitle:
+      "Email Marketing & Outbound Systems (Klaviyo & Instantly) | Faizan Khokhar",
     seoDescription:
       "Klaviyo lifecycle flows and segmentation, Instantly cold email setup, sending infrastructure, deliverability management, and follow-up automation.",
     ctaText: "Build Your Email System",
@@ -579,11 +571,7 @@ export const services: ServiceItem[] = [
       ],
       relatedPortfolioSlug: "b2b-lead-generation-outbound-system",
     },
-    relatedServices: [
-      "email-marketing",
-      "linkedin-outreach",
-      "automation",
-    ],
+    relatedServices: ["email-marketing", "linkedin-outreach", "automation"],
   },
   {
     slug: "web-development",
@@ -595,7 +583,8 @@ export const services: ServiceItem[] = [
       "Shopify storefronts, WordPress business websites, theme customization, focused landing pages, and usability improvements built to support real business goals.",
     heroIntro:
       "I build clean, fast, commercially practical websites and e-commerce stores on Shopify and WordPress, structured so visitors understand your offer quickly and can take action effortlessly.",
-    seoTitle: "Web Development & E-commerce (Shopify & WordPress) | Faizan Khokhar",
+    seoTitle:
+      "Web Development & E-commerce (Shopify & WordPress) | Faizan Khokhar",
     seoDescription:
       "Shopify store development, WordPress website development, theme customization, landing pages, website redesigns, and usability improvements.",
     ctaText: "Discuss Your Website",
@@ -837,7 +826,8 @@ export const services: ServiceItem[] = [
       "Product and manufacturer research, supplier communication, quotation comparisons, price negotiation support, and sample coordination focused on China.",
     heroIntro:
       "I help businesses evaluate product opportunities and work through supplier research, structured quotation comparisons, and sample coordination with manufacturers, primarily in China.",
-    seoTitle: "Global Product Sourcing & Procurement (China Focus) | Faizan Khokhar",
+    seoTitle:
+      "Global Product Sourcing & Procurement (China Focus) | Faizan Khokhar",
     seoDescription:
       "Product research, supplier and manufacturer research, quotation comparisons, price negotiation support, sample coordination, and procurement support focused on China.",
     ctaText: "Discuss Your Sourcing Requirements",
@@ -940,11 +930,7 @@ export const services: ServiceItem[] = [
         "Documented sample revision notes before committing to production quantities",
       ],
     },
-    relatedServices: [
-      "web-development",
-      "performance-marketing",
-      "automation",
-    ],
+    relatedServices: ["web-development", "performance-marketing", "automation"],
   },
   {
     slug: "social-media-management",
@@ -963,7 +949,8 @@ export const services: ServiceItem[] = [
     ctaText: "Discuss Your Social Media",
     visualType: "social-media-management",
     businessProblem: {
-      heading: "An inconsistent social profile erodes trust before prospects enquire",
+      heading:
+        "An inconsistent social profile erodes trust before prospects enquire",
       paragraphs: [
         "Even when prospective customers discover your business through ads, referrals, or search, they frequently check your Instagram profile to gauge legitimacy. Incomplete bios, mismatched visuals, unorganized highlights, and long gaps between posts make an active business look inactive.",
         "I build a structured, recognizable foundation first, then support consistent publishing and profile upkeep with realistic, sustainable workflows.",
@@ -1077,13 +1064,15 @@ export const services: ServiceItem[] = [
       "LinkedIn Sales Navigator targeting, account research, Dripify campaign setup, personalized connection and follow-up messaging, and structured campaign review.",
     heroIntro:
       "I help B2B founders and sales teams build an organized, respectful LinkedIn outreach process, combining Sales Navigator targeting, clear messaging approval, and disciplined Dripify workflows.",
-    seoTitle: "LinkedIn Outreach & Sales Development (Sales Navigator & Dripify) | Faizan Khokhar",
+    seoTitle:
+      "LinkedIn Outreach & Sales Development (Sales Navigator & Dripify) | Faizan Khokhar",
     seoDescription:
       "LinkedIn Sales Navigator setup, prospect research, Dripify campaign configuration, personalized messaging, follow-up workflows, and campaign review.",
     ctaText: "Discuss Your LinkedIn Outreach",
     visualType: "linkedin-outreach",
     businessProblem: {
-      heading: "Unstructured LinkedIn outreach wastes time and alienates buyers",
+      heading:
+        "Unstructured LinkedIn outreach wastes time and alienates buyers",
       paragraphs: [
         "Many teams know their buyers are active on LinkedIn, yet outreach falls into one of two traps: sporadic manual messaging that stops whenever work gets busy, or aggressive pitch-slaps that damage brand reputation.",
         "I build a measured, well-organized outreach system with tight targeting filters, conversational messaging approved by you, and sensible pacing that respects platform rules.",
@@ -1181,11 +1170,7 @@ export const services: ServiceItem[] = [
       ],
       relatedPortfolioSlug: "b2b-lead-generation-outbound-system",
     },
-    relatedServices: [
-      "lead-generation",
-      "email-marketing",
-      "automation",
-    ],
+    relatedServices: ["lead-generation", "email-marketing", "automation"],
   },
 ];
 

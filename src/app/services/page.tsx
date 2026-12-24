@@ -83,7 +83,8 @@ export default function ServicesOverviewPage() {
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-                      Pillar {pillar.code}
+                      {pillarServices.length}{" "}
+                      {pillarServices.length === 1 ? "Service" : "Services"}
                     </span>
                   </div>
                   <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#101828]">
@@ -93,12 +94,6 @@ export default function ServicesOverviewPage() {
                     {pillar.shortDescription}
                   </p>
                 </div>
-                <p className="text-xs font-medium text-[#667085]">
-                  {pillarServices.length}{" "}
-                  {pillarServices.length === 1
-                    ? "dedicated service"
-                    : "dedicated services"}
-                </p>
               </div>
 
               <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
