@@ -79,22 +79,22 @@ export default async function OpenGraphImage() {
           <div
             style={{
               fontFamily: "Manrope",
-              fontSize: 70,
+              fontSize: 72,
               fontWeight: 800,
               lineHeight: 1.06,
               letterSpacing: -1.5,
-              marginTop: 26,
+              marginTop: 30,
               textShadow,
             }}
           >
-            Stop guessing where your ad spend goes.
+            Stop guessing where your ad spend goes
           </div>
           <div
             style={{
               fontSize: 27,
               fontWeight: 500,
               color: textSoft,
-              marginTop: 28,
+              marginTop: 32,
               textShadow,
             }}
           >
@@ -105,7 +105,7 @@ export default async function OpenGraphImage() {
               display: "flex",
               fontSize: 25,
               fontWeight: 600,
-              marginTop: 44,
+              marginTop: 58,
               textShadow,
             }}
           >

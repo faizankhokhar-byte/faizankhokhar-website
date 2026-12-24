@@ -129,7 +129,7 @@ export default function HomePage() {
                   {siteConfig.title}
                 </span>
                 <span className="mt-5 block">
-                  Stop guessing where your ad spend goes.
+                  Stop guessing where your ad spend goes
                 </span>
               </h1>
 
