@@ -24,8 +24,14 @@ const photoSize = { width: 435, height: 600 };
 // deeper teal; the teal itself only tints the background.
 const theme = {
   background: "#E6F4F1",
-  glow:
-    "radial-gradient(ellipse 820px 640px at 80% 18%, rgba(255,255,255,0.95), rgba(255,255,255,0.5) 45%, rgba(255,255,255,0) 100%)",
+  // Layers, top first: soft white light behind the face, then a teal wash
+  // that deepens towards the bottom right, then a faint teal in the
+  // bottom-left corner. The text area on the left stays light.
+  glow: [
+    "radial-gradient(ellipse 620px 520px at 82% 16%, rgba(255,255,255,0.85), rgba(255,255,255,0.35) 45%, rgba(255,255,255,0) 100%)",
+    "linear-gradient(120deg, rgba(22,184,166,0) 0%, rgba(22,184,166,0.06) 40%, rgba(22,184,166,0.22) 75%, rgba(22,184,166,0.38) 100%)",
+    "radial-gradient(ellipse 520px 360px at 0% 100%, rgba(22,184,166,0.16), rgba(22,184,166,0) 100%)",
+  ].join(", "),
   accent: "#0B7A6E",
   heading: "#101828",
   body: "#475467",
