@@ -13,6 +13,12 @@ export const contentType = "image/png";
 // fetched at build time everywhere.
 const fontDir = path.join(process.cwd(), "src", "assets", "og-fonts");
 
+// The photo is pre-sized to exactly 435×600 (Lanczos, lightly sharpened) from
+// siteConfig.portraitImage, so it is drawn 1:1 instead of being scaled down
+// here, which looked soft. Re-make it if the homepage photo changes.
+const photoPath = path.join(process.cwd(), "src", "assets", "og", "og-photo.png");
+const photoSize = { width: 435, height: 600 };
+
 // Brighter shades of the brand teal (#16B8A6), so small text stays readable
 // on the dark background and its teal glow.
 const tealLight = "#5EEAD4";
@@ -21,7 +27,7 @@ const textShadow = "0 2px 10px rgba(0, 0, 0, 0.45)";
 
 export default async function OpenGraphImage() {
   const [photo, manrope800, inter500, inter600] = await Promise.all([
-    readFile(path.join(process.cwd(), "public", siteConfig.portraitImage)),
+    readFile(photoPath),
     readFile(path.join(fontDir, "manrope-latin-800-normal.woff")),
     readFile(path.join(fontDir, "inter-latin-500-normal.woff")),
     readFile(path.join(fontDir, "inter-latin-600-normal.woff")),
@@ -35,24 +41,17 @@ export default async function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#101828",
+          backgroundColor: "#101828",
+          // Brand teal glow across the top, reaching the right edge. (A blurred
+          // circle was used before, but the renderer clipped its blur into a
+          // hard edge that left a dark strip on the right.)
+          backgroundImage:
+            "radial-gradient(ellipse 760px 560px at 74% 2%, rgba(22,184,166,0.30), rgba(22,184,166,0.14) 45%, rgba(22,184,166,0) 100%)",
           color: "white",
           fontFamily: "Inter",
           position: "relative",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: -160,
-            right: 120,
-            width: 520,
-            height: 520,
-            borderRadius: 9999,
-            background: "rgba(22,184,166,0.22)",
-            filter: "blur(80px)",
-          }}
-        />
         <div
           style={{
             display: "flex",
@@ -126,7 +125,7 @@ export default async function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", flex: 1 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photoSrc} alt="" height={600} style={{ objectFit: "contain" }} />
+          <img src={photoSrc} alt="" width={photoSize.width} height={photoSize.height} />
         </div>
       </div>
     ),
