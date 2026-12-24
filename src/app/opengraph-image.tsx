@@ -19,11 +19,17 @@ const fontDir = path.join(process.cwd(), "src", "assets", "og-fonts");
 const photoPath = path.join(process.cwd(), "src", "assets", "og", "og-photo.png");
 const photoSize = { width: 435, height: 600 };
 
-// Brighter shades of the brand teal (#16B8A6), so small text stays readable
-// on the dark background and its teal glow.
-const tealLight = "#5EEAD4";
-const textSoft = "#E2E8F0";
-const textShadow = "0 2px 10px rgba(0, 0, 0, 0.45)";
+// Light card: contrasts with the navy blazer and matches the white site.
+// The brand teal (#16B8A6) is too pale for small text on white, so text uses a
+// deeper teal; the teal itself only tints the background.
+const theme = {
+  background: "#E6F4F1",
+  glow:
+    "radial-gradient(ellipse 820px 640px at 80% 18%, rgba(255,255,255,0.95), rgba(255,255,255,0.5) 45%, rgba(255,255,255,0) 100%)",
+  accent: "#0B7A6E",
+  heading: "#101828",
+  body: "#475467",
+} as const;
 
 export default async function OpenGraphImage() {
   const [photo, manrope800, inter500, inter600] = await Promise.all([
@@ -41,13 +47,11 @@ export default async function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          backgroundColor: "#101828",
-          // Brand teal glow across the top, reaching the right edge. (A blurred
-          // circle was used before, but the renderer clipped its blur into a
-          // hard edge that left a dark strip on the right.)
-          backgroundImage:
-            "radial-gradient(ellipse 760px 560px at 74% 2%, rgba(22,184,166,0.30), rgba(22,184,166,0.14) 45%, rgba(22,184,166,0) 100%)",
-          color: "white",
+          backgroundColor: theme.background,
+          // Soft teal glow behind the photo, reaching the right edge. (Done as
+          // a gradient: the renderer clips a blurred shape into a hard edge.)
+          backgroundImage: theme.glow,
+          color: theme.heading,
           fontFamily: "Inter",
           position: "relative",
         }}
@@ -67,11 +71,10 @@ export default async function OpenGraphImage() {
               alignItems: "center",
               fontSize: 23,
               letterSpacing: 1.2,
-              color: tealLight,
+              color: theme.accent,
               fontWeight: 600,
               textTransform: "uppercase",
               whiteSpace: "nowrap",
-              textShadow,
             }}
           >
             {siteConfig.title}
@@ -84,7 +87,6 @@ export default async function OpenGraphImage() {
               lineHeight: 1.06,
               letterSpacing: -1.5,
               marginTop: 30,
-              textShadow,
             }}
           >
             Stop guessing where your ad spend goes
@@ -93,9 +95,8 @@ export default async function OpenGraphImage() {
             style={{
               fontSize: 27,
               fontWeight: 500,
-              color: textSoft,
+              color: theme.body,
               marginTop: 32,
-              textShadow,
             }}
           >
             Paid ads · Cold email · LinkedIn outreach · Tracking
@@ -106,12 +107,11 @@ export default async function OpenGraphImage() {
               fontSize: 25,
               fontWeight: 600,
               marginTop: 58,
-              textShadow,
             }}
           >
-            <span style={{ color: "white" }}>Book a free audit call</span>
-            <span style={{ color: tealLight, margin: "0 12px" }}>·</span>
-            <span style={{ color: tealLight }}>{siteConfig.domain}</span>
+            <span style={{ color: theme.heading }}>Book a free audit call</span>
+            <span style={{ color: theme.accent, margin: "0 12px" }}>·</span>
+            <span style={{ color: theme.accent }}>{siteConfig.domain}</span>
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", flex: 1 }}>
