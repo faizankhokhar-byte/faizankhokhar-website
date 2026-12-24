@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Briefcase, CheckCircle2, Globe } from "lucide-react";
+import { Briefcase, CheckCircle2, Globe } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBanner } from "@/components/CtaBanner";
-import {
-  confirmedDomains,
-  confirmedOverview,
-  timelineEntries,
-} from "@/data/experience";
+import { confirmedOverview, timelineEntries } from "@/data/experience";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -82,52 +77,36 @@ export default function ExperiencePage() {
         </div>
       </section>
 
-      {/* Confirmed Functional Domains */}
+      {/* What I work on: a short pointer to /services/, which owns the detail */}
       <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-16">
         <div className="container-site">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-              Confirmed Capabilities
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#101828]">
-              Core disciplines practiced across projects.
-            </h2>
-            <p className="mt-3 text-base text-[#667085]">
-              Every capability listed below links directly to its dedicated
-              service page detailing scope, workflows, and supported platforms.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {confirmedDomains.map((domain) => (
-              <div
-                key={domain.title}
-                className="flex flex-col justify-between rounded-2xl border border-[#DCE3EB] bg-white p-6"
-              >
-                <div>
-                  <CheckCircle2
-                    className="h-5 w-5 text-[#16B8A6]"
-                    aria-hidden="true"
-                  />
-                  <h3 className="mt-4 font-heading text-lg font-bold text-[#101828]">
-                    {domain.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#667085]">
-                    {domain.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-[#DCE3EB]/80 pt-4">
-                  <Link
-                    href={`/services/${domain.relatedServiceSlug}/`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#101828] transition-colors hover:text-[#0E8F81]"
-                  >
-                    View service scope
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
+          <div className="grid grid-cols-1 gap-x-12 gap-y-5 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
+                What I Work On
+              </p>
+              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#101828]">
+                Paid ads, outbound, tracking and the systems behind them.
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-base leading-relaxed text-[#475467]">
+                The roles below are where I learned this work. If you want the
+                detail on what I offer now, the Services pages cover scope,
+                tools and process for each one.
+              </p>
+              <div className="mt-5">
+                <ButtonLink
+                  href="/services/"
+                  variant="secondary"
+                  showArrow
+                  trackingLocation="experience_services"
+                  trackingLabel="Browse Services"
+                >
+                  Browse Services
+                </ButtonLink>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>

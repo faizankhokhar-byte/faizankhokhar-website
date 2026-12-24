@@ -60,45 +60,6 @@ const workingPrinciples = [
   },
 ];
 
-const capabilityAreas = [
-  {
-    label: "Performance Marketing & Paid Acquisition",
-    href: "/services/performance-marketing/",
-  },
-  {
-    label: "Marketing Technology & Analytics",
-    href: "/services/marketing-technology/",
-  },
-  {
-    label: "Email Marketing & Outbound Systems",
-    href: "/services/email-marketing/",
-  },
-  {
-    label: "Lead Generation & Sales Intelligence",
-    href: "/services/lead-generation/",
-  },
-  {
-    label: "Web Development & E-commerce",
-    href: "/services/web-development/",
-  },
-  {
-    label: "Business Automation & AI Solutions",
-    href: "/services/automation/",
-  },
-  {
-    label: "Global Product Sourcing & Procurement",
-    href: "/services/global-sourcing/",
-  },
-  {
-    label: "Social Media Setup & Management",
-    href: "/services/social-media-management/",
-  },
-  {
-    label: "LinkedIn Outreach & Sales Development",
-    href: "/services/linkedin-outreach/",
-  },
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -242,7 +203,7 @@ export default function AboutPage() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#475467]">
                 In-house roles and freelance work since 2020, across paid ads,
-                outbound and e-commerce.
+                outbound and e-commerce. The two most recent are below.
               </p>
               <Link
                 href="/experience/"
@@ -253,7 +214,7 @@ export default function AboutPage() {
               </Link>
             </div>
             <ol className="space-y-4 lg:col-span-8">
-              {timelineEntries.map((entry) => (
+              {timelineEntries.slice(0, 2).map((entry) => (
                 <li
                   key={`${entry.role}-${entry.dates}`}
                   className="flex items-start gap-4 rounded-2xl border border-[#DCE3EB] bg-white p-5"
@@ -315,57 +276,6 @@ export default function AboutPage() {
                 </p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Cross-functional Breadth */}
-      <section className="border-b border-[#DCE3EB] bg-white py-12 md:py-16">
-        <div className="container-site">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-                Areas of Work
-              </p>
-              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#101828]">
-                Where I help businesses execute.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#667085]">
-                Whether you need a focused single-scope build or connected
-                execution across marketing, tracking, and operations, each area
-                below has a dedicated overview page.
-              </p>
-              <div className="mt-6">
-                <ButtonLink
-                  href="/experience/"
-                  variant="secondary"
-                  showArrow
-                  trackingLocation="about_areas"
-                  trackingLabel="View Experience Overview"
-                >
-                  View Experience Overview
-                </ButtonLink>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {capabilityAreas.map((area) => (
-                  <li key={area.href}>
-                    <Link
-                      href={area.href}
-                      className="group flex items-center justify-between rounded-xl border border-[#DCE3EB] bg-[#F5F7FA]/60 px-4 py-3.5 text-sm font-medium text-[#101828] transition-colors hover:border-[#16B8A6] hover:bg-white hover:text-[#0E8F81]"
-                    >
-                      <span>{area.label}</span>
-                      <ArrowRight
-                        className="h-4 w-4 shrink-0 text-[#98A2B3] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0E8F81]"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
       </section>

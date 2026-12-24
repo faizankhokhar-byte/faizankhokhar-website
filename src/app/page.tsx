@@ -14,6 +14,27 @@ import {
   TrendingUp,
 } from "lucide-react";
 
+// One teaser line per blueprint. The Portfolio page carries the full summary.
+const homeBlueprintLines: Record<string, string> = {
+  "b2b-lead-generation-outbound-system":
+    "How an outbound pipeline fits together, from list building to the first reply.",
+  "ecommerce-website-development":
+    "What a Shopify storefront needs in place before it is worth sending traffic to.",
+  "marketing-tracking-automation-implementation":
+    "How tracking, ad platforms and lead routing connect end to end.",
+};
+
+// Short lines written for the homepage only. The Services page carries the
+// full descriptions, so these name the platforms instead of repeating them.
+const homeServiceBlurbs: Record<string, string> = {
+  "digital-growth":
+    "Meta, Google and TikTok ads, cold email sequences and LinkedIn outreach.",
+  "technology-automation":
+    "GA4, GTM and Meta CAPI tracking, Shopify and WordPress builds, CRM automation.",
+  "global-sourcing":
+    "Supplier research, quotations and samples for China-based manufacturing.",
+};
+
 const aboutGlance = [
   {
     label: "Experience",
@@ -49,14 +70,14 @@ const aboutGlance = [
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBanner } from "@/components/CtaBanner";
 import { MotionReveal } from "@/components/MotionReveal";
-import { siteConfig, approvedAboutPositioning } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import {
   jsonLd,
   personSchema,
   professionalServiceSchema,
   websiteSchema,
 } from "@/lib/structured-data";
-import { getServicesByPillar, servicePillars } from "@/data/services";
+import { servicePillars } from "@/data/services";
 import { caseStudies } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -260,7 +281,6 @@ export default function HomePage() {
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {servicePillars.map((pillar, index) => {
               const Icon = pillarIcons[pillar.id];
-              const pillarServices = getServicesByPillar(pillar.id);
 
               return (
                 <MotionReveal key={pillar.id} delay={index * 0.06}>
@@ -276,25 +296,8 @@ export default function HomePage() {
                       </div>
 
                       <p className="mt-4 text-sm leading-relaxed text-[#667085]">
-                        {pillar.shortDescription}
+                        {homeServiceBlurbs[pillar.id]}
                       </p>
-
-                      <ul className="mt-6 space-y-2 border-t border-[#DCE3EB] pt-5">
-                        {pillarServices.map((service) => (
-                          <li key={service.slug}>
-                            <Link
-                              href={`/services/${service.slug}/`}
-                              className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium text-[#101828] transition-colors hover:bg-[#F5F7FA] hover:text-[#0E8F81]"
-                            >
-                              <span>{service.title}</span>
-                              <ArrowRight
-                                className="h-3.5 w-3.5 shrink-0 text-[#98A2B3] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0E8F81]"
-                                aria-hidden="true"
-                              />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
                     </div>
 
                     <div className="mt-6 pt-2">
@@ -365,7 +368,7 @@ export default function HomePage() {
                       {study.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[#667085]">
-                      {study.summary}
+                      {homeBlueprintLines[study.slug] ?? study.summary}
                     </p>
 
                     <div className="mt-5 flex flex-wrap gap-1.5">
@@ -472,7 +475,10 @@ export default function HomePage() {
                 Independent specialist. Commercially practical approach.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#475467]">
-                {approvedAboutPositioning}
+                I work best with businesses already spending on ads or outbound
+                that want it to add up properly, rather than starting from
+                nothing. Most engagements begin with a look at what your current
+                numbers are actually telling you.
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
