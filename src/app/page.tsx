@@ -284,7 +284,7 @@ export default function HomePage() {
 
               return (
                 <MotionReveal key={pillar.id} delay={index * 0.06}>
-                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#DCE3EB] bg-white p-7 transition-colors hover:border-[#16B8A6]">
+                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#DCE3EB] bg-white p-6 transition-colors hover:border-[#16B8A6]">
                     <div>
                       <div className="flex min-h-[3.5rem] items-center gap-3">
                         <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#B8EFE6] bg-[#ECFDFA] text-[#0E8F81]">
@@ -300,7 +300,7 @@ export default function HomePage() {
                       </p>
                     </div>
 
-                    <div className="mt-6 pt-2">
+                    <div className="mt-5">
                       <Link
                         href={`/services/#${pillar.id}`}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#0E8F81] uppercase hover:text-[#101828]"
