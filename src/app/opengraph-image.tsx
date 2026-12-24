@@ -109,19 +109,6 @@ export default async function OpenGraphImage() {
           >
             Paid ads · Cold email · LinkedIn outreach · Tracking
           </div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 25,
-              fontWeight: 600,
-              marginTop: 44,
-              textShadow,
-            }}
-          >
-            <span style={{ color: "white" }}>{siteConfig.name}</span>
-            <span style={{ color: tealLight, margin: "0 12px" }}>·</span>
-            <span style={{ color: tealLight }}>{siteConfig.domain}</span>
-          </div>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", flex: 1 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
