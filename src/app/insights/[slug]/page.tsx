@@ -140,7 +140,7 @@ export default async function InsightDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd(articleSchema(article))}
       />
-      <article className="border-b border-[#DCE3EB] bg-white py-14 md:py-20">
+      <article className="border-b border-[#DCE3EB] bg-white py-10 md:py-14">
         <div className="container-site">
           <div className="mx-auto max-w-3xl">
             <Breadcrumbs
@@ -243,7 +243,7 @@ export default async function InsightDetailPage({
       </article>
 
       {moreArticles.length > 0 ? (
-        <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-20">
+        <section className="border-b border-[#DCE3EB] bg-white py-12 md:py-14">
           <div className="container-site">
             <h2 className="font-heading text-2xl font-bold text-[#101828]">
               More insights
@@ -275,7 +275,7 @@ export default async function InsightDetailPage({
       ) : null}
 
       {relatedServices.length > 0 ? (
-        <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-20">
+        <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-14">
           <div className="container-site">
             <h2 className="font-heading text-2xl font-bold text-[#101828]">
               Related services

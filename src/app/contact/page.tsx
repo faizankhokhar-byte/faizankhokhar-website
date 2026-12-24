@@ -25,20 +25,22 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="bg-[#F5F7FA] py-14 md:py-20">
+    <section className="bg-[#F5F7FA] py-10 md:py-14">
       <div className="container-site">
         <Breadcrumbs
           items={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         />
 
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-            Contact &amp; Enquiry
-          </p>
-          <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
-            Let’s find what’s holding your ads back.
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-[#475467]">
+        <div className="grid gap-x-12 gap-y-4 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
+              Contact &amp; Enquiry
+            </p>
+            <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
+              Let’s find what’s holding your ads back.
+            </h1>
+          </div>
+          <p className="mt-1 text-lg lg:col-span-5 lg:mt-0 leading-relaxed text-[#475467]">
             The fastest way to start is a free 30-minute audit call. Prefer
             writing? Send the form below with your goals, current tools and
             timeline. {siteConfig.responseTime}
@@ -80,8 +82,8 @@ export default function ContactPage() {
                 Free 30-minute audit call
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
-                We review your ad accounts and tracking together on Google
-                Meet. You leave with a clear list of what to fix first.
+                We review your ad accounts and tracking together on Google Meet.
+                You leave with a clear list of what to fix first.
               </p>
               <a
                 href={siteConfig.bookingUrl}
@@ -190,7 +192,10 @@ export default function ContactPage() {
                     step or introductory call.
                   </p>
                   <p className="mt-2 flex items-center gap-1.5 font-medium text-[#475467]">
-                    <Clock className="h-3.5 w-3.5 text-[#0E8F81]" aria-hidden="true" />
+                    <Clock
+                      className="h-3.5 w-3.5 text-[#0E8F81]"
+                      aria-hidden="true"
+                    />
                     {siteConfig.responseTime}
                   </p>
                 </div>

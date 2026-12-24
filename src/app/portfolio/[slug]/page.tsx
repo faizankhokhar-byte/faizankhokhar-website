@@ -63,7 +63,8 @@ export default async function CaseStudyDetailPage({
     "tracking-automation": "marketing-technology",
   } as const;
 
-  const primaryServiceSlug = study.relatedServiceSlugs[0] || "multiple-services";
+  const primaryServiceSlug =
+    study.relatedServiceSlugs[0] || "multiple-services";
 
   return (
     <>
@@ -74,7 +75,7 @@ export default async function CaseStudyDetailPage({
       />
 
       {/* Hero */}
-      <section className="border-b border-[#DCE3EB] bg-white py-14 md:py-20">
+      <section className="border-b border-[#DCE3EB] bg-white py-10 md:py-14">
         <div className="container-site">
           <Breadcrumbs
             items={[
@@ -123,7 +124,7 @@ export default async function CaseStudyDetailPage({
       </section>
 
       {/* Challenge & Objectives */}
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-16">
         <div className="container-site">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="rounded-2xl border border-[#DCE3EB] bg-white p-7 lg:col-span-6">
@@ -167,7 +168,7 @@ export default async function CaseStudyDetailPage({
       </section>
 
       {/* Role Distinction */}
-      <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-white py-12 md:py-16">
         <div className="container-site">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
@@ -181,7 +182,10 @@ export default async function CaseStudyDetailPage({
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-[#DCE3EB] bg-[#F5F7FA]/60 p-6 md:p-8">
               <div className="flex items-center gap-2.5">
-                <UserCheck className="h-5 w-5 text-[#0E8F81]" aria-hidden="true" />
+                <UserCheck
+                  className="h-5 w-5 text-[#0E8F81]"
+                  aria-hidden="true"
+                />
                 <h3 className="font-heading text-lg font-bold text-[#101828]">
                   Faizan’s Scope
                 </h3>
@@ -223,7 +227,7 @@ export default async function CaseStudyDetailPage({
       </section>
 
       {/* Implementation & Deliverables */}
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-16">
         <div className="container-site">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
@@ -314,7 +318,7 @@ export default async function CaseStudyDetailPage({
       </section>
 
       {/* Related Services */}
-      <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-white py-12 md:py-16">
         <div className="container-site">
           <h2 className="font-heading text-2xl font-bold text-[#101828] md:text-3xl">
             Related services behind this blueprint

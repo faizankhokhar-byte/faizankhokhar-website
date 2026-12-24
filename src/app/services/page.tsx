@@ -6,7 +6,8 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { getServicesByPillar, servicePillars } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Services: Digital Growth, Technology, Automation & Sourcing | Faizan Khokhar",
+  title:
+    "Services: Digital Growth, Technology, Automation & Sourcing | Faizan Khokhar",
   description:
     "Explore specialized digital services across performance marketing, marketing technology, email systems, lead generation, web development, automation, social media, LinkedIn outreach, and global sourcing.",
   alternates: {
@@ -23,20 +24,22 @@ const pillarIcons = {
 export default function ServicesOverviewPage() {
   return (
     <>
-      <section className="border-b border-[#DCE3EB] bg-white py-14 md:py-20">
+      <section className="border-b border-[#DCE3EB] bg-white py-10 md:py-14">
         <div className="container-site">
           <Breadcrumbs
             items={[{ label: "Home", href: "/" }, { label: "Services" }]}
           />
 
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-              Services
-            </p>
-            <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
-              Digital Expertise for Businesses Ready to Grow.
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-[#475467]">
+          <div className="grid gap-x-12 gap-y-4 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
+                Services
+              </p>
+              <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
+                Digital Expertise for Businesses Ready to Grow.
+              </h1>
+            </div>
+            <p className="mt-1 text-lg lg:col-span-5 lg:mt-0 leading-relaxed text-[#475467]">
               I offer specialized digital services across customer acquisition,
               technology implementation, business automation, and international
               sourcing. I focus on understanding requirements and delivering
@@ -68,7 +71,7 @@ export default function ServicesOverviewPage() {
           <section
             key={pillar.id}
             id={pillar.id}
-            className={`scroll-mt-24 border-b border-[#DCE3EB] py-16 md:py-24 ${
+            className={`scroll-mt-24 border-b border-[#DCE3EB] py-12 md:py-16 ${
               isAlternating ? "bg-[#F5F7FA]" : "bg-white"
             }`}
           >
@@ -92,7 +95,9 @@ export default function ServicesOverviewPage() {
                 </div>
                 <p className="text-xs font-medium text-[#667085]">
                   {pillarServices.length}{" "}
-                  {pillarServices.length === 1 ? "dedicated service" : "dedicated services"}
+                  {pillarServices.length === 1
+                    ? "dedicated service"
+                    : "dedicated services"}
                 </p>
               </div>
 

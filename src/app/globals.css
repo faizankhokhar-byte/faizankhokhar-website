@@ -13,10 +13,26 @@
   --color-slate-dark: #475467;
   --color-border: #dce3eb;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif,
-    system-ui, sans-serif;
+  --font-heading:
+    var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Trimmed type scale: a little smaller than Tailwind's defaults so pages
+     read as composed rather than oversized, on desktop and on phones. */
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.7;
+  --text-xl: 1.1875rem;
+  --text-xl--line-height: 1.6;
+  --text-2xl: 1.375rem;
+  --text-2xl--line-height: 1.35;
+  --text-3xl: 1.625rem;
+  --text-3xl--line-height: 1.25;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 1.18;
+  --text-5xl: 2.5rem;
+  --text-5xl--line-height: 1.12;
 }
 
 @layer base {
@@ -73,7 +89,7 @@
 
 .container-site {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1120px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.25rem;

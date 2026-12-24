@@ -16,11 +16,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ServiceVisual } from "@/components/ServiceVisual";
 import { WorkflowDiagram } from "@/components/WorkflowDiagram";
-import {
-  getPillarById,
-  getServiceBySlug,
-  services,
-} from "@/data/services";
+import { getPillarById, getServiceBySlug, services } from "@/data/services";
 import { getCaseStudyBySlug } from "@/data/portfolio";
 
 interface ServicePageProps {
@@ -78,7 +74,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   return (
     <>
       {/* 1 & 2. Breadcrumbs + Service Hero */}
-      <section className="border-b border-[#DCE3EB] bg-white py-14 md:py-20">
+      <section className="border-b border-[#DCE3EB] bg-white py-10 md:py-14">
         <div className="container-site">
           <Breadcrumbs
             items={[
@@ -113,11 +109,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 >
                   Discuss Your Project
                 </ButtonLink>
-                <ButtonLink
-                  href="#deliverables"
-                  variant="secondary"
-                  size="lg"
-                >
+                <ButtonLink href="#deliverables" variant="secondary" size="lg">
                   What’s Included
                 </ButtonLink>
               </div>
@@ -131,7 +123,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </section>
 
       {/* 3. Business Problem */}
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-16">
         <div className="container-site">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -176,7 +168,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       {/* 4. What the Service Includes */}
       <section
         id="deliverables"
-        className="scroll-mt-24 border-b border-[#DCE3EB] bg-white py-16 md:py-24"
+        className="scroll-mt-24 border-b border-[#DCE3EB] bg-white py-12 md:py-16"
       >
         <div className="container-site">
           <div className="max-w-2xl">
@@ -225,14 +217,14 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </section>
 
       {/* 5. Process / Workflow Diagram */}
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-16">
         <div className="container-site">
           <WorkflowDiagram steps={service.workflow} />
         </div>
       </section>
 
       {/* 6 & 7. Platforms & Collaboration */}
-      <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-white py-12 md:py-16">
         <div className="container-site">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Platforms */}
@@ -320,7 +312,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </section>
 
       {/* 8. Relevant Example / Illustrative Blueprint */}
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-20">
+      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-14">
         <div className="container-site">
           <div className="rounded-2xl border border-[#DCE3EB] bg-white p-7 md:p-10">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -381,7 +373,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </section>
 
       {/* 9. Related Services */}
-      <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-white py-12 md:py-16">
         <div className="container-site">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>

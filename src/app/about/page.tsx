@@ -23,7 +23,8 @@ const profileIcons = {
 } as const;
 
 export const metadata: Metadata = {
-  title: "About Faizan Khokhar | Performance Marketing & Outbound Growth Specialist",
+  title:
+    "About Faizan Khokhar | Performance Marketing & Outbound Growth Specialist",
   description:
     "Faizan Khokhar is a performance marketing and outbound growth specialist: paid ads, cold email and LinkedIn outreach that turn into measurable sales and qualified B2B leads.",
   alternates: {
@@ -105,9 +106,11 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd(profilePageSchema())}
       />
-      <section className="border-b border-[#DCE3EB] bg-white py-14 md:py-20">
+      <section className="border-b border-[#DCE3EB] bg-white py-10 md:py-14">
         <div className="container-site">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
+          <Breadcrumbs
+            items={[{ label: "Home", href: "/" }, { label: "About" }]}
+          />
 
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -165,7 +168,10 @@ export default function AboutPage() {
                   trackingLocation="about_hero"
                   trackingLabel="View LinkedIn Profile"
                 >
-                  <Linkedin className="h-4 w-4 text-[#0E8F81]" aria-hidden="true" />
+                  <Linkedin
+                    className="h-4 w-4 text-[#0E8F81]"
+                    aria-hidden="true"
+                  />
                   LinkedIn Profile
                 </ButtonLink>
               </div>
@@ -225,7 +231,7 @@ export default function AboutPage() {
 
       {/* Career so far (from src/data/experience.ts) */}
       {timelineEntries.length > 0 ? (
-        <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-24">
+        <section className="border-b border-[#DCE3EB] bg-white py-12 md:py-16">
           <div className="container-site grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
@@ -276,7 +282,7 @@ export default function AboutPage() {
       ) : null}
 
       {/* Guiding Principles */}
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-16">
         <div className="container-site">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
@@ -314,7 +320,7 @@ export default function AboutPage() {
       </section>
 
       {/* Cross-functional Breadth */}
-      <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-white py-12 md:py-16">
         <div className="container-site">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">

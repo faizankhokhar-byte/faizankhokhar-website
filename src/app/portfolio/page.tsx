@@ -18,20 +18,22 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <section className="border-b border-[#DCE3EB] bg-white py-14 md:py-20">
+      <section className="border-b border-[#DCE3EB] bg-white py-10 md:py-14">
         <div className="container-site">
           <Breadcrumbs
             items={[{ label: "Home", href: "/" }, { label: "Portfolio" }]}
           />
 
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-              Portfolio
-            </p>
-            <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
-              Structured case studies &amp; implementation blueprints.
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-[#475467]">
+          <div className="grid gap-x-12 gap-y-4 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
+                Portfolio
+              </p>
+              <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
+                Structured case studies &amp; implementation blueprints.
+              </h1>
+            </div>
+            <p className="mt-1 text-lg lg:col-span-5 lg:mt-0 leading-relaxed text-[#475467]">
               Each project page walks through the business challenge,
               objectives, role boundaries, implementation phases, deliverables,
               and tools so you can evaluate how I think and execute.
@@ -60,7 +62,7 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-16">
         <div className="container-site">
           <div className="grid grid-cols-1 gap-8">
             {caseStudies.map((study) => (

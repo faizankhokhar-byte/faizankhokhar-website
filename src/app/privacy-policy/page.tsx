@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="bg-white py-14 md:py-20">
+    <section className="bg-white py-10 md:py-14">
       <div className="container-site max-w-3xl">
         <Breadcrumbs
           items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
@@ -69,13 +69,13 @@ export default function PrivacyPolicyPage() {
               3. Analytics &amp; Measurement
             </h2>
             <p className="mt-3">
-              This site uses Google Analytics 4 (GA4), loaded through Google
-              Tag Manager (GTM), to understand how visitors find and use the
-              site: pages viewed, approximate location, device and browser,
-              how you arrived (for example from search or LinkedIn), and
-              interactions such as scrolls, outbound link clicks and form
-              submissions. Google processes this data on the site
-              owner&apos;s behalf; GA4 does not store full IP addresses.
+              This site uses Google Analytics 4 (GA4), loaded through Google Tag
+              Manager (GTM), to understand how visitors find and use the site:
+              pages viewed, approximate location, device and browser, how you
+              arrived (for example from search or LinkedIn), and interactions
+              such as scrolls, outbound link clicks and form submissions. Google
+              processes this data on the site owner&apos;s behalf; GA4 does not
+              store full IP addresses.
             </p>
             <p className="mt-3">
               No advertising or remarketing tags run on this site, and form
@@ -84,9 +84,9 @@ export default function PrivacyPolicyPage() {
             <p className="mt-3">
               If you visit from the European Economic Area, the United Kingdom
               or Switzerland, analytics cookies are not set. Google may receive
-              anonymous, cookieless signals that are used only to estimate
-              total visits. Visitors elsewhere can opt out of Google Analytics
-              with Google&apos;s{" "}
+              anonymous, cookieless signals that are used only to estimate total
+              visits. Visitors elsewhere can opt out of Google Analytics with
+              Google&apos;s{" "}
               <a
                 href="https://tools.google.com/dlpage/gaoptout"
                 target="_blank"

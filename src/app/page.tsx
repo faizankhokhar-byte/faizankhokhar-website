@@ -122,8 +122,8 @@ export default function HomePage() {
         <div className="container-site">
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="pb-4 lg:col-span-7 lg:pb-20">
-              <h1 className="font-heading text-4xl leading-[1.12] font-bold tracking-tight text-[#101828] sm:text-5xl lg:text-[54px]">
-                <span className="block font-sans text-xs leading-relaxed font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
+              <h1 className="font-heading text-4xl leading-[1.12] font-bold tracking-tight text-[#101828] sm:text-5xl lg:text-[44px]">
+                <span className="block font-sans text-xs leading-relaxed font-semibold tracking-[0.14em] text-[#0E8F81] uppercase lg:text-[11px] lg:tracking-[0.1em]">
                   <span className="text-[#101828]">{siteConfig.name}</span>
                   <span aria-hidden="true"> · </span>
                   {siteConfig.title}
@@ -193,7 +193,7 @@ export default function HomePage() {
       </section>
 
       {/* Positioning Section */}
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-20">
+      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-14">
         <div className="container-site">
           <MotionReveal className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -201,15 +201,16 @@ export default function HomePage() {
                 Positioning
               </p>
               <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#101828]">
-                Most ad accounts aren’t short of budget. They’re short of reliable data.
+                Most ad accounts aren’t short of budget. They’re short of
+                reliable data.
               </h2>
             </div>
             <div className="space-y-4 text-base leading-relaxed text-[#475467] lg:col-span-7">
               <p>
                 Campaigns get scaled on numbers nobody trusts. Conversions are
-                double-counted or missing, Google Ads and Meta disagree with
-                the store, and leads go to a spreadsheet nobody follows up.
-                The result is wasted spend and decisions made on guesswork.
+                double-counted or missing, Google Ads and Meta disagree with the
+                store, and leads go to a spreadsheet nobody follows up. The
+                result is wasted spend and decisions made on guesswork.
               </p>
               <p>
                 I fix the foundation first: clean GA4, GTM and Meta Conversions
@@ -230,7 +231,7 @@ export default function HomePage() {
       </section>
 
       {/* Service Pillars Section */}
-      <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-white py-12 md:py-16">
         <div className="container-site">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -305,7 +306,10 @@ export default function HomePage() {
                         className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#0E8F81] uppercase hover:text-[#101828]"
                       >
                         Explore {pillar.title}
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowRight
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
                       </Link>
                     </div>
                   </div>
@@ -317,7 +321,7 @@ export default function HomePage() {
       </section>
 
       {/* Selected Work Preview */}
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-16">
         <div className="container-site">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -394,7 +398,7 @@ export default function HomePage() {
       </section>
 
       {/* How I Work */}
-      <section className="border-b border-[#DCE3EB] bg-white py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-white py-12 md:py-16">
         <div className="container-site">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
@@ -430,7 +434,7 @@ export default function HomePage() {
       </section>
 
       {/* About Preview */}
-      <section className="overflow-hidden border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
+      <section className="overflow-hidden border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-16">
         <div className="container-site">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="order-2 lg:order-1 lg:col-span-5">
@@ -440,13 +444,21 @@ export default function HomePage() {
                 </p>
                 <dl className="mt-5 divide-y divide-[#DCE3EB]">
                   {aboutGlance.map((item) => (
-                    <div key={item.label} className="flex gap-4 py-3.5 first:pt-0 last:pb-0">
+                    <div
+                      key={item.label}
+                      className="flex gap-4 py-3.5 first:pt-0 last:pb-0"
+                    >
                       <dt className="flex w-9 shrink-0 justify-center pt-0.5">
-                        <item.icon aria-hidden="true" className="h-5 w-5 text-[#0E8F81]" />
+                        <item.icon
+                          aria-hidden="true"
+                          className="h-5 w-5 text-[#0E8F81]"
+                        />
                         <span className="sr-only">{item.label}</span>
                       </dt>
                       <dd className="text-sm leading-relaxed text-[#344054]">
-                        <span className="block font-semibold text-[#101828]">{item.title}</span>
+                        <span className="block font-semibold text-[#101828]">
+                          {item.title}
+                        </span>
                         {item.detail}
                       </dd>
                     </div>
@@ -515,7 +527,10 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#101828] transition-colors hover:text-[#0E8F81]"
                 >
-                  <Linkedin className="h-4 w-4 text-[#0E8F81]" aria-hidden="true" />
+                  <Linkedin
+                    className="h-4 w-4 text-[#0E8F81]"
+                    aria-hidden="true"
+                  />
                   Connect on LinkedIn
                 </a>
               </div>

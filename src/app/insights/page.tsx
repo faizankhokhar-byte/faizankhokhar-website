@@ -40,22 +40,24 @@ export default function InsightsPage() {
 
   return (
     <>
-      <section className="border-b border-[#DCE3EB] bg-white py-14 md:py-20">
+      <section className="border-b border-[#DCE3EB] bg-white py-10 md:py-14">
         <div className="container-site">
           <Breadcrumbs
             items={[{ label: "Home", href: "/" }, { label: "Insights" }]}
           />
 
-          <div className="max-w-3xl">
-            <h1 className="font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
-              <span className="block font-sans text-xs leading-relaxed font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
-                Insights by {siteConfig.name}
-              </span>
-              <span className="mt-3 block">
-                Practical notes on paid ads, tracking and outbound.
-              </span>
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-[#475467]">
+          <div className="grid gap-x-12 gap-y-4 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <h1 className="font-heading text-4xl font-bold tracking-tight text-[#101828] md:text-5xl">
+                <span className="block font-sans text-xs leading-relaxed font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
+                  Insights by {siteConfig.name}
+                </span>
+                <span className="mt-3 block">
+                  Practical notes on paid ads, tracking and outbound.
+                </span>
+              </h1>
+            </div>
+            <p className="mt-1 text-lg lg:col-span-5 lg:mt-0 leading-relaxed text-[#475467]">
               Straightforward guides from the work I do every day: setting up
               tracking that ad platforms can trust, keeping cold email out of
               spam, starting real conversations on LinkedIn, and building lead
@@ -65,7 +67,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-16 md:py-24">
+      <section className="border-b border-[#DCE3EB] bg-[#F5F7FA] py-12 md:py-16">
         <div className="container-site">
           <InsightsFilter categories={insightCategories} articles={cards} />
         </div>

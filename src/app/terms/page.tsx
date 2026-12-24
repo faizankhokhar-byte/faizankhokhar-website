@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <section className="bg-white py-14 md:py-20">
+    <section className="bg-white py-10 md:py-14">
       <div className="container-site max-w-3xl">
         <Breadcrumbs
           items={[{ label: "Home", href: "/" }, { label: "Terms of Use" }]}

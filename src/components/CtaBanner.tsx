@@ -24,7 +24,7 @@ export function CtaBanner({
   trackingLocation,
 }: CtaBannerProps) {
   return (
-    <section className="py-16 md:py-24">
+    <section className="py-12 md:py-16">
       <div className="container-site">
         <div className="relative overflow-hidden rounded-2xl border border-[#101828] bg-[#101828] px-6 py-12 text-white md:px-14 md:py-16">
           <div
