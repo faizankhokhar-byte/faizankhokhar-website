@@ -24,15 +24,16 @@ const photoSize = { width: 435, height: 600 };
 // deeper teal; the teal itself only tints the background.
 const theme = {
   background: "#E6F4F1",
-  // Layers, top first: soft white light behind the face, then a teal wash
-  // that deepens towards the bottom right, then a faint teal in the
-  // bottom-left corner. The text area on the left stays light.
+  // Layers, top first: soft white light behind the face, a teal wash that
+  // builds up on the right behind the photo, and a teal corner bottom right.
+  // The text side on the left stays light from top to bottom, so the teal
+  // text (top line, web address) never sits on teal.
   glow: [
     "radial-gradient(ellipse 620px 520px at 82% 16%, rgba(255,255,255,0.85), rgba(255,255,255,0.35) 45%, rgba(255,255,255,0) 100%)",
-    "linear-gradient(120deg, rgba(22,184,166,0) 0%, rgba(22,184,166,0.06) 40%, rgba(22,184,166,0.22) 75%, rgba(22,184,166,0.38) 100%)",
-    "radial-gradient(ellipse 520px 360px at 0% 100%, rgba(22,184,166,0.16), rgba(22,184,166,0) 100%)",
+    "linear-gradient(90deg, rgba(22,184,166,0) 0%, rgba(22,184,166,0) 42%, rgba(22,184,166,0.16) 70%, rgba(22,184,166,0.32) 100%)",
+    "radial-gradient(ellipse 620px 440px at 100% 100%, rgba(22,184,166,0.24), rgba(22,184,166,0) 100%)",
   ].join(", "),
-  accent: "#0B7A6E",
+  accent: "#0A6B60",
   heading: "#101828",
   body: "#475467",
 } as const;
