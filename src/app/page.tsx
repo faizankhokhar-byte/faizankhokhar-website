@@ -63,7 +63,7 @@ const aboutGlance = [
   {
     label: "Location",
     icon: MapPin,
-    title: "Based in Pakistan",
+    title: "Based in Rawalpindi, Pakistan",
     detail: "working with clients worldwide",
   },
 ];

@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Facebook,
   Globe,
+  GraduationCap,
   Linkedin,
   ArrowRight,
 } from "lucide-react";
@@ -13,8 +14,13 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBanner } from "@/components/CtaBanner";
 import { siteConfig, approvedAboutPositioning } from "@/lib/site-config";
-import { jsonLd, profilePageSchema } from "@/lib/structured-data";
+import {
+  faqPageSchema,
+  jsonLd,
+  profilePageSchema,
+} from "@/lib/structured-data";
 import { timelineEntries } from "@/data/experience";
+import { aboutFaqs } from "@/data/about-faq";
 
 const profileIcons = {
   LinkedIn: Linkedin,
@@ -26,7 +32,7 @@ export const metadata: Metadata = {
   title:
     "About Faizan Khokhar | Performance Marketing & Outbound Growth Specialist",
   description:
-    "Faizan Khokhar is a performance marketing and outbound growth specialist: paid ads, cold email and LinkedIn outreach that turn into measurable sales and qualified B2B leads.",
+    "Faizan Khokhar is a performance marketing and outbound growth specialist in Rawalpindi, Pakistan, running paid ads, cold email and LinkedIn outreach for clients worldwide.",
   alternates: {
     canonical: "/about/",
   },
@@ -66,6 +72,10 @@ export default function AboutPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd(profilePageSchema())}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(faqPageSchema(aboutFaqs))}
       />
       <section className="border-b border-[#DCE3EB] bg-white py-10 md:py-14">
         <div className="container-site">
@@ -158,6 +168,16 @@ export default function AboutPage() {
                       <span>
                         Based in {siteConfig.location} · Available for
                         international projects
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <GraduationCap
+                        className="h-4 w-4 shrink-0 text-[#0E8F81]"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        Bachelor&apos;s in Computer Science,{" "}
+                        {siteConfig.education.school}
                       </span>
                     </div>
                     {siteConfig.socialProfiles.map((profile) => {
@@ -277,6 +297,39 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Quick answers (from src/data/about-faq.ts, also sent as FAQPage data) */}
+      <section
+        id="faq"
+        className="scroll-mt-24 border-b border-[#DCE3EB] bg-white py-12 md:py-16"
+      >
+        <div className="container-site grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#0E8F81] uppercase">
+              Quick Answers
+            </p>
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#101828]">
+              Questions people ask about me.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#475467]">
+              The short version of who I am, what I do and how to work with
+              me.
+            </p>
+          </div>
+          <dl className="divide-y divide-[#DCE3EB] border-y border-[#DCE3EB] lg:col-span-8">
+            {aboutFaqs.map((faq) => (
+              <div key={faq.question} className="py-5">
+                <dt className="font-heading text-base font-bold text-[#101828] md:text-lg">
+                  {faq.question}
+                </dt>
+                <dd className="mt-2 text-base leading-relaxed text-[#475467]">
+                  {faq.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

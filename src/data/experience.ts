@@ -14,7 +14,7 @@ export interface EditableExperienceSlot {
 export const confirmedOverview = {
   yearsSummary: "6+ Years",
   roleTitle: "Performance Marketing & Outbound Growth Specialist",
-  location: "Pakistan · Available for international projects",
+  location: "Rawalpindi, Pakistan · Available for international projects",
   summary:
     "Since 2020 I've run paid campaigns on Meta, Google and TikTok, built cold email and LinkedIn outbound systems for B2B lead generation, launched and scaled e-commerce stores, and set up the tracking that ties results back to spend.",
 };

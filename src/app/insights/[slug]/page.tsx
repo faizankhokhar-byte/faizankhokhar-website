@@ -201,6 +201,15 @@ export default async function InsightDetailPage({
               </div>
             </div>
 
+            <div className="mt-8 rounded-2xl border border-[#B8EFE6] bg-[#ECFDFA] p-5 md:p-6">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#0A6B60] uppercase">
+                Short answer
+              </p>
+              <p className="mt-2 text-base leading-relaxed font-medium text-[#101828] md:text-[17px]">
+                {article.shortAnswer}
+              </p>
+            </div>
+
             <div className="mt-10 space-y-6 text-base leading-relaxed text-[#475467] md:text-[17px]">
               {article.body.map((block, index) => (
                 <Block key={index} block={block} />

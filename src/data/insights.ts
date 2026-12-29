@@ -7,7 +7,8 @@
  * on the site from that date (Pakistan time) onwards, so a future date
  * schedules it: the Insights pages and sitemap re-check every hour, with no
  * new deploy needed. Articles are shown newest first. Keep facts checkable: link official sources in `sources`, and
- * never invent client results or statistics.
+ * never invent client results or statistics. Every article needs a one-sentence
+ * `shortAnswer`.
  */
 
 export type InsightCategory =
@@ -34,6 +35,12 @@ export interface InsightArticle {
   updatedAt?: string;
   /** One or two sentences shown on the Insights index and as the intro. */
   summary: string;
+  /**
+   * One sentence that answers the article's main question directly, shown in a
+   * "Short answer" box at the top of the article. Search engines and AI tools
+   * quote this kind of line, so keep it plain and complete on its own.
+   */
+  shortAnswer: string;
   seoTitle: string;
   seoDescription: string;
   relatedServiceSlugs: string[];
@@ -56,6 +63,7 @@ export const insightArticles: InsightArticle[] = [
     publishedAt: "2026-12-15",
     updatedAt: "2026-12-17",
     summary: "The Pixel on its own misses sales. This is how I set up the Conversions API next to it: which events to send, how to stop double counting, what customer data to pass, and how I test it before trusting the numbers.",
+    shortAnswer: "Keep the Pixel and run the Conversions API next to it, send the same key events from both with a matching event ID so Meta counts each sale once, and test it all in Events Manager before you trust the numbers.",
     seoTitle: "Meta Conversions API (CAPI) Setup Guide | Faizan Khokhar",
     seoDescription: "How I set up the Meta Conversions API alongside the Pixel: choosing events, deduplicating with event_id, improving Event Match Quality and testing.",
     relatedServiceSlugs: ["marketing-technology", "performance-marketing"],
@@ -215,6 +223,7 @@ export const insightArticles: InsightArticle[] = [
     publishedAt: "2026-12-16",
     updatedAt: "2026-12-17",
     summary: "What Gmail, Yahoo and Outlook expect from senders now, and the domain setup, warm-up, list cleaning and writing habits that keep cold email landing in the inbox.",
+    shortAnswer: "Send from separate, warmed-up domains with SPF, DKIM and DMARC in place, email only verified addresses, keep each inbox to a modest daily volume, and write short, plain, relevant emails that nobody has a reason to report.",
     seoTitle: "Cold Email Deliverability Guide: SPF, DKIM, DMARC | Faizan Khokhar",
     seoDescription: "How to keep cold emails out of spam: Gmail and Outlook sender rules, SPF, DKIM and DMARC, separate sending domains, warm-up, list cleaning and spam-rate limits.",
     relatedServiceSlugs: ["email-marketing", "lead-generation"],
@@ -350,6 +359,7 @@ export const insightArticles: InsightArticle[] = [
     category: "Outbound & Lead Generation",
     publishedAt: "2026-12-17",
     summary: "How I approach LinkedIn outreach: getting your profile ready, picking fewer and better people, writing connection requests that aren't pitches, following up like a person, and using tools like Dripify carefully.",
+    shortAnswer: "Sort out your profile first, contact a small list of well-chosen people, send connection requests with a genuine reason instead of a pitch, and follow up a couple of times like a person, with any automation set up to behave like one too.",
     seoTitle: "LinkedIn Outreach Guide: Targeting, Messages & Limits | Faizan Khokhar",
     seoDescription: "LinkedIn outreach guide: profile set-up, Sales Navigator targeting, connection requests, follow-ups, invitation limits and using automation carefully.",
     relatedServiceSlugs: ["linkedin-outreach", "lead-generation"],
@@ -483,6 +493,7 @@ export const insightArticles: InsightArticle[] = [
     category: "Outbound & Lead Generation",
     publishedAt: "2026-12-18",
     summary: "The six parts I'd put in place to make lead generation predictable: a clear target, an offer worth replying to, the right channels, an easy next step, fast follow-up, and numbers that tie back to revenue.",
+    shortAnswer: "Lead generation becomes predictable when six things work together: a clear target customer, an offer worth replying to, one or two channels done properly, an easy next step, fast follow-up, and numbers tied to revenue rather than form fills.",
     seoTitle: "Lead Generation System: A Practical Framework | Faizan Khokhar",
     seoDescription: "How to build predictable lead generation: your ideal customer, offers, channels (ads, cold email, LinkedIn), follow-up speed, qualification and tracking.",
     relatedServiceSlugs: ["lead-generation", "performance-marketing", "email-marketing"],
@@ -600,6 +611,7 @@ export const insightArticles: InsightArticle[] = [
     category: "Paid Ads & Tracking",
     publishedAt: "2026-12-24",
     summary: "Before spending more on Meta, Google or TikTok ads, this is the groundwork I'd do: the numbers to work out first, the tracking to check, a simple account structure, creative testing, giving campaigns time to learn, and judging it all on real sales.",
+    shortAnswer: "Work out your break-even cost per sale and check your tracking before you spend, start on the platform that matches how your customers buy, keep the account simple, let the creative do the targeting, and judge everything on real sales.",
     seoTitle: "Meta, Google & TikTok Ads: How I Plan Campaigns | Faizan Khokhar",
     seoDescription: "How I'd plan paid ads on Meta, Google and TikTok: break-even numbers, tracking checks, simple account structure, learning phases, creative and budgets.",
     relatedServiceSlugs: ["performance-marketing", "marketing-technology"],
@@ -770,6 +782,7 @@ export const insightArticles: InsightArticle[] = [
     category: "Websites & Automation",
     publishedAt: "2027-01-04",
     summary: "How I'd get every enquiry from your website forms and lead ads into one CRM, send it to the right person, reply straight away and make sure someone actually follows up, without the whole thing breaking quietly.",
+    shortAnswer: "Send every lead from every source into one CRM, route it to a named person with a fallback rule, reply automatically straight away, remind or reassign if nobody acts, and check regularly that nothing has quietly stopped working.",
     seoTitle: "Lead Follow-Up Automation: Forms and Lead Ads to CRM | Faizan Khokhar",
     seoDescription: "How to automate lead handling: send website forms and Meta and Google lead ads to one CRM, route each lead, reply fast, alert your team and catch errors.",
     relatedServiceSlugs: ["automation", "lead-generation", "marketing-technology"],

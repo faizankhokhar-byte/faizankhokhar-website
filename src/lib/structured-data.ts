@@ -16,6 +16,14 @@ export const schemaIds = {
 
 const sameAs = siteConfig.socialProfiles.map((profile) => profile.url);
 
+/** City-level address only. No street address is published. */
+const postalAddress = {
+  "@type": "PostalAddress",
+  addressLocality: siteConfig.address.locality,
+  addressRegion: siteConfig.address.region,
+  addressCountry: siteConfig.address.countryCode,
+};
+
 const knowsAbout = [
   "Performance marketing",
   "Google Ads",
@@ -39,6 +47,7 @@ export function personSchema() {
     familyName: "Khokhar",
     jobTitle: siteConfig.title,
     description: siteConfig.tagline,
+    disambiguatingDescription: `${siteConfig.title} based in ${siteConfig.location}, and owner of ${siteConfig.domain}.`,
     url: `${baseUrl}/`,
     image: {
       "@type": "ImageObject",
@@ -46,7 +55,19 @@ export function personSchema() {
       caption: `${siteConfig.name}, ${siteConfig.title}`,
     },
     ...(siteConfig.contactEmailActive ? { email: siteConfig.contactEmail } : {}),
-    homeLocation: { "@type": "Country", name: siteConfig.location },
+    homeLocation: {
+      "@type": "Place",
+      address: postalAddress,
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: siteConfig.education.school,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: siteConfig.education.schoolLocality,
+        addressCountry: "PK",
+      },
+    },
     knowsAbout,
     sameAs,
   };
@@ -77,7 +98,7 @@ export function professionalServiceSchema() {
     image: `${baseUrl}${siteConfig.portraitImage}`,
     founder: { "@id": schemaIds.person },
     areaServed: "Worldwide",
-    address: { "@type": "PostalAddress", addressCountry: "PK" },
+    address: postalAddress,
     knowsAbout,
     sameAs,
   };
@@ -100,6 +121,7 @@ export function articleSchema(article: {
   slug: string;
   title: string;
   summary: string;
+  shortAnswer?: string;
   publishedAt: string;
   updatedAt?: string;
 }) {
@@ -110,6 +132,7 @@ export function articleSchema(article: {
     "@id": `${url}#article`,
     headline: article.title,
     description: article.summary,
+    ...(article.shortAnswer ? { abstract: article.shortAnswer } : {}),
     url,
     mainEntityOfPage: url,
     datePublished: article.publishedAt,
@@ -119,6 +142,20 @@ export function articleSchema(article: {
     author: { "@id": schemaIds.person, "@type": "Person", name: siteConfig.name, url: `${baseUrl}/about/` },
     publisher: { "@id": schemaIds.person },
     isPartOf: { "@id": schemaIds.website },
+  };
+}
+
+/** About page FAQ: the same questions and answers that are shown on the page. */
+export function faqPageSchema(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    url: `${baseUrl}/about/#faq`,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
   };
 }
 

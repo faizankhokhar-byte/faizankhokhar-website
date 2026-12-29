@@ -7,7 +7,20 @@ export const siteConfig = {
     "I run the paid ads, cold email and LinkedIn outreach that bring in customers, and set up the tracking that shows what's working, for e-commerce, B2B and service businesses worldwide.",
   domain: "faizankhokhar.com",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.faizankhokhar.com",
-  location: "Pakistan",
+  location: "Rawalpindi, Pakistan",
+  /** Where Faizan is based, used in the structured data (no street address). */
+  address: {
+    locality: "Rawalpindi",
+    region: "Punjab",
+    countryCode: "PK",
+  },
+  /** Education as listed on his LinkedIn profile. */
+  education: {
+    school: "HITEC University",
+    schoolLocality: "Taxila",
+    degree: "Bachelor's degree in Computer Science",
+    years: "2019–2023",
+  },
   availability: "Available for international projects worldwide",
   linkedinUrl: "https://www.linkedin.com/in/faizankhokhar/",
   /**
@@ -60,7 +73,7 @@ export const approvedAboutPositioning =
  * Date shown to search engines as "last modified" in the sitemap.
  * Change it whenever you edit page content (format YYYY-MM-DD).
  */
-export const siteLastUpdated = "2026-12-23";
+export const siteLastUpdated = "2026-12-29";
 
 /** Shows the Insights section (nav link, pages, sitemap). Articles live in src/data/insights.ts. */
 export const insightsPublished = true;
