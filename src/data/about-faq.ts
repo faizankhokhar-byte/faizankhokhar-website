@@ -29,7 +29,7 @@ const { education } = siteConfig;
 export const aboutFaqs: AboutFaq[] = [
   {
     question: "Who is Faizan Khokhar?",
-    answer: `I'm Faizan Khokhar, a performance marketing and outbound growth specialist based in ${siteConfig.address.locality}, Pakistan. I run paid ads on Meta, Google and TikTok, set up the conversion tracking behind them, and build cold email and LinkedIn outreach that brings B2B companies qualified leads. This website, ${siteConfig.domain}, is mine.`,
+    answer: `I'm Faizan Khokhar, a performance marketing and outbound growth specialist based in ${siteConfig.address.locality}, Pakistan. I run paid ads on Meta, Google and TikTok, set up the conversion tracking behind them, and build cold email and LinkedIn outreach that brings B2B companies qualified leads.`,
   },
   {
     question: "What does Faizan Khokhar do?",
